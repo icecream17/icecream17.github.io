@@ -33,7 +33,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .foot{margin-top:24px;color:var(--mut);font-size:13px}
 .foot a{color:var(--acc)}
 #pre{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,monospace;word-break:break-all;max-height:140px;overflow:auto}
-.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev);background:color-mix(in srgb,var(--ev) 23%,var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}</style></head><body><main>
+.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev);background:color-mix(in srgb,var(--ev) 23%,var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}</style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
 <div class="stats">
@@ -65,7 +65,9 @@ function ctx(n){const s=''+n,L=s.length,d=[],cnt=[0,0,0,0,0,0,0,0,0,0],run=[];le
  for(let i=0;i<L;i++){const v=s.charCodeAt(i)-48;d.push(v);cnt[v]++;sum+=v;if(i&&v===d[i-1])run[run.length-1][0]++;else run.push([1,i])}
  let u=0,mx=0,p2=0,mr=0;for(const c of cnt){if(c)u++;if(c>mx)mx=c;if(c>1)p2++}for(const r of run)if(r[0]>mr)mr=r[0];
  return{n,s,L,d,cnt,run,u,mx,mr,p2,sum,sp:null}}
-const has=t=>x=>x.s.includes(t),ends=t=>x=>x.s.endsWith(t),any=a=>x=>a.some(t=>x.s.includes(t));
+// Literal predicates carry their own evidence, avoiding duplicated patterns.
+const literal=(ts,end=false)=>Object.assign(x=>ts.some(t=>end?x.s.endsWith(t):x.s.includes(t)),{evidence:x=>ts.flatMap(t=>Array.from({length:x.L},(_,i)=>i).filter(i=>x.s.startsWith(t,i)&&(!end||i+t.length===x.L)).map(i=>Array.from({length:t.length},(_,j)=>i+j)))});
+const has=t=>literal([t]),ends=t=>literal([t],true),any=a=>literal(a);
 const rep=t=>x=>x.L%t.length===0&&t.repeat(x.L/t.length)===x.s;
 const isSet=S=>x=>S.has(x.n);
 const adj=(d,f)=>{for(let i=0;i<d.length-1;i++)if(!f(d[i],d[i+1]))return false;return true};
@@ -243,6 +245,12 @@ function badgeHexColor(n){let h=n.toString(16);if(h.length<3)h=h.padEnd(3,'0');e
 const primitiveHyp=new Uint8Array(N);
 function primitiveGcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
 for(let m=2;m*m+1<N;m++)for(let k=1;k<m&&m*m+k*k<N;k++)if((m-k)%2&&primitiveGcd(m,k)===1)primitiveHyp[m*m+k*k]=1;
+// ADDING A BADGE: choose stable unique id and scoring family; add predicate and description here.
+// Prefer shared helpers carrying evidence; otherwise review badgeEvidence (decimal groups),
+// badgeDetail (math witnesses), evidenceHTML (alternate bases and group colors).
+// Recompute PRECALC and CUTS over all N rolls; verify counts, family scoring and evidence.
+// Bump CALC_VERSION and BAKED_VERSION together when regenerating after helper/scoring changes.
+// Preserve existing ids for saved progress; review migration if storage format changes.
 const BADGES=[
 // ---- length & single digits
 ...[1,2,3,4,5,6].map(k=>B('length','len'+k,k===1?'Single Digit':['','','Two','Three','Four','Five','Six'][k]+' Digits',`Exactly ${k} digit${k>1?'s':''}.`,x=>x.L===k)),
@@ -575,6 +583,7 @@ const oddsTxt=id=>{if(!counts[id])return'';const r=N/counts[id];return'1 in '+fm
 
 function badgeEvidence(b,x){
  const {s,d,L,cnt,run}=x,g=[];
+ if(b.fn.evidence)return b.fn.evidence(x);
  const add=(i,k=1)=>g.push(Array.from({length:k},(_,j)=>i+j));
  const pick=f=>g.push(d.map((v,i)=>f(v,i)?i:-1).filter(i=>i>=0));
  const match=t=>{const i=s.indexOf(t);if(i>=0)add(i,t.length);return i>=0};
@@ -591,6 +600,7 @@ function badgeEvidence(b,x){
  if(id==='fullhouse')pick(v=>v!==vals[0]&&cnt[v]>=2);
  }
  else if(/^(cpair|run[3-6]|framedpair|framed[34])$/.test(id)){const k=id.includes('pair')?2:+id.slice(-1),fr=id.startsWith('framed');const rr=run.find(([n,i])=>fr?n===k&&i>0&&i+k<L:n>=k);if(rr)add(rr[1],rr[0])}
+ else if(['ctwopair','cthreepair','frameddouble','cfullhouse'].includes(id)){const k=id==='cthreepair'?3:2;for(let i=0;i+k<=run.length;i++){const rr=run.slice(i,i+k);if(id==='frameddouble'?rr.every(r=>r[0]===2)&&rr[0][1]>0&&rr[1][1]+2<L:id==='cfullhouse'?rr.every(r=>r[0]>=2)&&rr.some(r=>r[0]>=3):rr.every(r=>r[0]>=2)){for(const [n,p] of rr)add(p,n);break}}}
  else if(['hop2','hop3'].includes(id)){const k=id==='hop2'?2:3;for(let i=0;i+2*(k-1)<L;i++)if(Array.from({length:k},(_,j)=>d[i+2*j]).every(v=>v===d[i])){g.push(Array.from({length:k},(_,j)=>i+2*j));break}}
  else if(['miniscr','pocket','miniecho','rhyme','seq3','seq4','straight','seq6'].includes(id)){
  if(id==='rhyme'){outer:for(let k=3;k>=2;k--)for(let i=0;i+2*k<=L;i++){const j=s.indexOf(s.slice(i,i+k),i+k);if(j>=0){add(i,k);add(j,k);break outer}}}
@@ -604,6 +614,9 @@ function badgeEvidence(b,x){
  if(t){let p=0;for(const v of t){add(p,String(v).length);p+=String(v).length}}
  }
  else if(/^con\d+c?$/.test(id)){const k=+id.match(/\d+/)[0];outer:for(let i=0;i<L;i++)for(let w=1;w*k<=L-i;w++){if(w>1&&s[i]==='0')break;const a=+s.slice(i,i+w),t=Array.from({length:k},(_,j)=>String(a+j));if(s.startsWith(t.join(''),i)&&(id.endsWith('c')||i===0&&t.join('').length===L)){let p=i;for(const z of t){add(p,z.length);p+=z.length}break outer}}}
+ else if(['mountain','valley','mesa','canyon'].includes(id)){const i=d.indexOf(['mountain','mesa'].includes(id)?Math.max(...d):Math.min(...d));add(0,i+1);if(i+1<L)add(i+1,L-i-1)}
+ else if(['sumpairs','complement','pal'].includes(id)){for(let i=0;i<Math.ceil(L/2);i++)g.push([...new Set([i,L-1-i])])}
+ else if(id==='zipper'){pick((v,i)=>i%2===0);pick((v,i)=>i%2===1)}
  else if(['balanced','echo','dstair','halfdiv','cshift'].includes(id)){add(0,L/2);add(L/2,L/2)}
  else if(id==='doubleidentity'){match(String(x.sum));match(String(d.reduce((a,b)=>a*b,1)))}
  else if(id==='funny2'){match('69');match('420')}
@@ -611,13 +624,56 @@ function badgeEvidence(b,x){
  else if(/^Contains \d/.test(b.desc)){const ts=b.desc.match(/^Contains (\d+(?:(?:, | or )\d+)*)/)?.[1]?.match(/\d+/g)||[];for(const t of ts)if(match(t))break}
  return g.some(a=>a.length)?g:[d.map((_,i)=>i)];
 }
+
+function badgeDetail(b,x){
+ const {n,d,s,L,sum}=x,id=b.id,p=d.reduce((a,v)=>a*v,1),out=[];
+ const line=t=>out.push(String(t));
+ if(/^(prime|mersenne|fermat|wilson|twin|cousin|sexy|safe|sophie|cunn[34]|emirp|palprime|reptend|smith|terminating|sqfree|ppower|semi|sphenic|deficient|abundant|veryabundant|perfect|hcn|super|weird|practical|carmichael|euler2|powerful|humble|rough|primorial|totsq)$/.test(id)){
+ let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');if(isP(n))line('Positive divisors: 1, '+n);if(id==='smith')line('Digit sum: '+sum+' = '+f.map(sd).join(' + '))}
+ if(['twin','cousin','sexy'].includes(id)){const k={twin:2,cousin:4,sexy:6}[id];line('Prime partners: '+[n-k,n+k].filter(isP8).join(', '))}
+ if(id==='twinsand')line('Prime neighbors: '+(n-1)+', '+(n+1));
+ if(id==='safe')line('(p − 1) / 2 = '+((n-1)/2)+' (prime)');
+ if(['sophie','cunn3','cunn4'].includes(id)){let t=n,a=[t];for(let i=1;i<(id==='sophie'?2:+id.slice(-1));i++){t=2*t+1;a.push(t)}line('Prime chain: '+a.join(' → '))}
+ if(id==='emirp')line('Reversed prime: '+rev(n));
+ if(['deficient','abundant','veryabundant','perfect','super','weird'].includes(id))line('Proper divisor sum: '+(sig[n]-n));
+ if(id==='totsq')line('φ('+n+') = '+phi[n]+' = '+Math.sqrt(phi[n])+'²');
+ if(/^div\d+$/.test(id)){const k=+id.slice(3);line(n+' = '+k+' × '+n/k)}
+ if(id==='harshad')line(n+' = '+sum+' × '+n/sum);
+ if(['feather','blackjack','tenner','heavy','heavier','heaviest','spy','average','doubleidentity'].includes(id))line(d.join(' + ')+' = '+sum);
+ if(['spy','sqprod','doubleidentity'].includes(id))line(d.join(' × ')+' = '+p);
+ if(id==='average')line('Population variance: '+(d.reduce((a,v)=>a+(v-sum/L)**2,0)/L).toFixed(4));
+ if(id==='digitsymphony')line('Absolute differences: '+d.slice(1).map((v,i)=>Math.abs(v-d[i])).join(', '));
+ if(id==='balanced')line(d.slice(0,L/2).join(' + ')+' = '+d.slice(L/2).join(' + '));
+ if(id==='narc')line(d.map(v=>v+'^'+L).join(' + ')+' = '+n);
+ if(id==='factorion')line(d.map(v=>v+'!').join(' + ')+' = '+n);
+ if(id==='auto')line(n+'² = '+n*n);
+ if(id==='revdiv')line(n+' = '+rev(n)+' × '+n/rev(n));
+ if(/^pow\d+$/.test(id)){const k=+id.slice(3);line(n+' = '+Math.round(n**(1/k))+'^'+k)}
+ if(/^base\d+$/.test(id)){const k=+id.slice(4);line(n+' = '+k+'^'+Math.round(Math.log(n)/Math.log(k)))}
+ if(['per3','per5','per7','aper3','happy'].includes(id)){let t=n,a=[t];while((id==='happy'?t!==1:t>=10)&&a.length<30){t=[...String(t)].reduce((z,v)=>id==='happy'?z+(+v)**2:id==='aper3'?z+ +v:z* +v,id==='happy'||id==='aper3'?0:1);a.push(t)}line(a.join(' → '))}
+ if(['pyth','primitivepyth','sqtwice','cubesum','taxi'].includes(id)){const k=['cubesum','taxi'].includes(id)?3:2,limit=id==='sqtwice'||id==='taxi'?2:1,target=id.includes('pyth')?n*n:n;let found=0;for(let a=1;a**k<=target/2&&found<limit;a++){const c=Math.round((target-a**k)**(1/k));if(a**k+c**k===target&&(id!=='primitivepyth'||primitiveGcd(a,c)===1)){line(a+'^'+k+' + '+c+'^'+k+' = '+(id.includes('pyth')?n+'²':n));found++}}}
+ if(['missingvowel','norepeats','longname'].includes(id)){const t=englishLetters(x);line(t);if(id==='missingvowel')line('Missing vowels: '+[...'aeiou'].filter(v=>!t.includes(v)).join(', '));if(id==='longname')line(t.length+' letters')}
+ if(id==='romanmirror'){let t=n,z='';for(const [v,c] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(t>=v){z+=c;t-=v}line(z)}
+ if(id==='readablebytes'||id==='unicodesoul'){let t=n,a=[];do{a.unshift(t&255);t>>>=8}while(t);line('Bytes: '+a.map(v=>v.toString(16).padStart(2,'0')).join(' '));line('Decoded: '+JSON.stringify(id==='readablebytes'?String.fromCharCode(...a):String.fromCharCode(((a[0]&31)<<6)|(a[1]&63))))}
+ if(['lightmode','darkmode','colorless','namedcolor'].includes(id)){const c=badgeHexColor(n),rgb=[0,2,4].map(i=>parseInt(c.rgb.slice(i,i+2),16));line('#'+c.rgb.toUpperCase()+' · HSL lightness '+((Math.max(...rgb)+Math.min(...rgb))/5.1).toFixed(2)+'%')}
+ if(b.fam==='primepermutations')line(primeSignatures.get(signature(x))+' distinct prime permutations');
+ if(/^(squareanagram|cubeanagram|poweranagram\d+)$/.test(id)){const k=id==='squareanagram'?2:id==='cubeanagram'?3:+id.slice(12);for(let a=0;a**k<N;a++){const v=a**k;if(v!==n&&sortedDigits(String(v))===signature(x)){line(v+' = '+a+'^'+k);break}}}
+ if(id==='digitquine')line(d.map((v,i)=>i+': '+v+' occurrence(s)').join(' · '));
+ return out;
+}
+
 function evidenceHTML(b,x){
  const groups=badgeEvidence(b,x), colors=['var(--col)','#0891b2','#a855f7','#d97706','#db2777','#16a34a'];
- const multi=['crescendo','metronome','ladder','ladderdown','fibchain','primemosaic','balanced','echo','dstair','halfdiv','cshift','doubleidentity','funny2','rhyme','twopair','threepair','fullhouse','twotriples'].includes(b.id)||/^con\d+c?$/.test(b.id);
+ const multi=['crescendo','metronome','ladder','ladderdown','fibchain','primemosaic','balanced','echo','dstair','halfdiv','cshift','doubleidentity','funny2','rhyme','twopair','threepair','fullhouse','twotriples','ctwopair','cthreepair','frameddouble','cfullhouse','mountain','valley','mesa','canyon','sumpairs','complement','pal','zipper'].includes(b.id)||/^con\d+c?$/.test(b.id);
  const chips=(s,gs,m)=>[...s].map((v,i)=>{const k=gs.findIndex(g=>g.includes(i));return '<span class="evdigit'+(k>=0?' active':'')+'"'+(k>=0?' style="--ev:'+colors[m?k%colors.length:0]+'"':'')+'>'+esc(v)+'</span>'}).join('');
  let extra='';
  if(['binaryblaze','binaryinferno','binaryrainbow','binpal','fibbin'].includes(b.id)){const t=x.n.toString(2),g=[];if(b.id==='binaryblaze'||b.id==='binaryinferno'){const k=b.id==='binaryblaze'?8:12;for(let i=0;i+k<=t.length;i++)if(t.slice(i,i+k)==='1'.repeat(k))g.push(Array.from({length:k},(_,j)=>i+j))}else g.push([...t].map((_,i)=>i));extra='<div class="evline"><span class="evlabel">Binary</span>'+chips(t,g,false)+'</div>'}
- if(['lightmode','darkmode','colorless','namedcolor','multilingual','hexnums'].includes(b.id)){const t=x.n.toString(16);extra='<div class="evline"><span class="evlabel">Hex</span>'+chips(t,[[...t].map((_,i)=>i)],false)+'</div>'}
+ if(['lightmode','darkmode','colorless','namedcolor','multilingual','hexnums','hexalpha','hexwords','hexwordx','hexword5','hexpal','hexrep'].includes(b.id)){const t=x.n.toString(16);extra='<div class="evline"><span class="evlabel">Hex</span>'+chips(t,[[...t].map((_,i)=>i)],false)+'</div>'}
+ if(/^palbase\d+$/.test(b.id)||/^basepal\d+$/.test(b.id)||b.id==='baserep'||['ternbalance','tern01','binecho'].includes(b.id)){
+ const bases=b.id.startsWith('palbase')?[+b.id.slice(7)]:b.id.startsWith('tern')?[3]:b.id==='binecho'?[2]:Array.from({length:35},(_,i)=>i+2).filter(k=>{const t=x.n.toString(k);return b.id==='baserep'?multiRepdigit(t):multiPalindrome(t)});
+ for(const k of bases){const t=x.n.toString(k);extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,[[...t].map((_,i)=>i)],false)+'</div>'}
+ }
+ for(const t of badgeDetail(b,x))extra+='<div class="evdetail">'+esc(t)+'</div>';
  return '<div class="evidence" aria-label="Badge digit evidence"><div class="evline">'+chips(x.s,groups,multi)+'</div>'+extra+'</div>';
 }
 

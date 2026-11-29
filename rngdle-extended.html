@@ -552,13 +552,13 @@ try{
 }catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 // Version and full badge definition signature prevent stale calculated odds/cutoffs.
-const signature=JSON.stringify([CALC_VERSION,BADGES.map(b=>[b.id,b.fam,String(b.fn)]),PRECALC,CUTS]);
+const cacheSignature=JSON.stringify([CALC_VERSION,BADGES.map(b=>[b.id,b.fam,String(b.fn)]),PRECALC,CUTS]);
 const validCount=v=>natural(v)&&v<=N;
 const validCuts=v=>Array.isArray(v)&&v.length===6&&v.every((c,i)=>natural(c)&&(!i||c>=v[i-1]));
 let cache=null;
 try{
   const saved=JSON.parse(localStorage.getItem(KEY+'c')||'null');
-  if(record(saved)&&saved.signature===signature&&record(saved.counts)&&BADGES.every(b=>validCount(saved.counts[b.id]))&&validCuts(saved.cuts))cache=saved;
+  if(record(saved)&&saved.signature===cacheSignature&&record(saved.counts)&&BADGES.every(b=>validCount(saved.counts[b.id]))&&validCuts(saved.cuts))cache=saved;
 }catch(e){}
 const baked=CALC_VERSION===BAKED_VERSION;
 const counts=Object.create(null);
@@ -724,7 +724,7 @@ if(!missing.length&&!needCuts){ready=true}else{
   const step=()=>{
     if(phase===1){if(missing.length)tally(missing,c,n,Math.min(n+CH,N));n+=CH;if(n>=N){for(const b of missing)counts[b.id]=c[b.id]||0;refresh();render();phase=2;n=0}}
     else{scoreRange(BADGES,ep,out,n,Math.min(n+CH,N));n+=CH;if(n>=N){cuts=cutsOf(out);
-      try{localStorage.setItem(KEY+'c',JSON.stringify({signature,counts:Object.fromEntries(BADGES.map(b=>[b.id,counts[b.id]])),cuts}))}catch(e){}
+      try{localStorage.setItem(KEY+'c',JSON.stringify({signature:cacheSignature,counts:Object.fromEntries(BADGES.map(b=>[b.id,counts[b.id]])),cuts}))}catch(e){}
       $('status').textContent='';$('go').disabled=false;ready=true;
       $('pre').style.display='block';$('pre').textContent='PRECALC: '+BADGES.map(b=>`${b.id}:${counts[b.id]}`).join(',')+'  |  CUTS: ['+cuts.join(',')+']';return}}
     $('status').textContent=`Pre-calculating odds (pass ${phase}/2)… ${Math.min(100,Math.round(n/N*100))}%`;setTimeout(step,0)};

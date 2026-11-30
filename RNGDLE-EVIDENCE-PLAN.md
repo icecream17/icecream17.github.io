@@ -3,31 +3,27 @@ Live backlog, plus explicitly labeled rejected/deferred ideas. Historical [impli
 ## Next step — targeted visual regression and remaining scoring decisions
 Test 1260 and 108135 for fang whitespace; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,389,955 EP (100 rolls). Homogeneous→Even Spacing is conditional. Check both themes.
 ## Priority 2 — pending scoring decisions
-Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
+Current family coverage, explicit transitive closure, and selected guaranteed co-earned suppressions have been removed from the historical proposed-edge list below. Sum of Powers is now split by exponent divisibility (calculation version 16). Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
 - `repunit` → `repdigitunlimited`
-- `neighborchain` → `alternator`, `turtle`
 - `homog` → `pair`, `cpair`, `steps`, `slopes`, `turtle`
 - `firefly` → `pair`, `kind3`
 - `snake` → `pair`
 - `kind4` → `cpair`
 - `kind5` → `cpair`, `hop2`, `hop3`, `rhyme`, `pocket`
-- `framed3` → `hop2`
-- `framed4` → `hop2`, `miniecho`, `rhyme`, `pocket`
-- `run3` → `hop2`
-- `run4` → `hop2`, `miniecho`, `rhyme`, `pocket`
-- `run5` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
-- `run6` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
-- `cfullhouse` → `hop2`
+- `framed4` → `miniecho`, `rhyme`, `pocket`
+- `run4` → `miniecho`, `rhyme`, `pocket`
+- `run5` → `miniecho`, `rhyme`, `pocket`
+- `run6` → `miniecho`, `rhyme`, `pocket`
 - `asc` → `grounded`, `groundedextreme`, `hetero`
 - `dec` → `liftoff`, `liftoffextreme`, `hetero`
-- `seq3` → `neighbors`, `miniscr`
-- `seq4` → `neighbors`, `miniscr`
-- `straight` → `neighbors`, `miniscr`
-- `seq6` → `alternator`, `neighbors`, `neighborchain`, `hetero`, `evensp`, `evenabs`, `turtle`, `scramble`, `miniscr`, `metronome`
-- `cascade` → `alternator`, `grounded`, `groundedextreme`, `neighbors`, `neighborchain`, `hetero`, `steps`, `turtle`, `scramble`, `con2c`
-- `waterfall` → `alternator`, `liftoff`, `liftoffextreme`, `neighbors`, `neighborchain`, `hetero`, `slopes`, `turtle`, `scramble`
-- `royal` → `neighbors`, `miniscr`, `con2c`, `con3c`, `con4c`
-- `scramble` → `neighbors`, `hetero`
+- `seq3` → `neighbors`
+- `seq4` → `neighbors`
+- `straight` → `neighbors`
+- `seq6` → `neighbors`, `metronome`
+- `cascade` → `grounded`, `groundedextreme`, `neighbors`, `hetero`, `steps`, `scramble`, `con2c`
+- `waterfall` → `liftoff`, `liftoffextreme`, `neighbors`, `hetero`, `slopes`, `scramble`
+- `royal` → `neighbors`, `con2c`, `con3c`, `con4c`
+- `scramble` → `neighbors`
 - `miniscr` → `neighbors`
 - `con2` → `neighbors`
 - `con2c` → `neighbors`
@@ -42,12 +38,17 @@ Current family coverage and explicit transitive closure have been removed from t
 - `super` → `hcn`, `practical`
 - `sqtwice` → `pyth`
 - `con2two` → `neighbors`
-- `powersum6` → `cubesum`
-- `powersum9` → `cubesum`
-- `powersum12` → `cubesum`
-- `powersum15` → `cubesum`
-- `powersum18` → `cubesum`
-Additional family restructuring proposals (not approved): Power Anagrams, Sum of Powers, Mirror Powers, power-of-two base digits, repeated digits, pairs, base mirrors; use directed exponent divisibility or actual implications where appropriate. Test balance separately. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
+Additional family restructuring proposals (not approved): Power Anagrams, Mirror Powers, power-of-two base digits, repeated digits, pairs, base mirrors; use directed exponent divisibility or actual implications where appropriate. Test balance separately. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
+### Next proposed batch (not approved)
+Exhaustively checked against current predicates (1,000,000 rolls; no failed implications):
+- `homog` → `cpair`, `steps`, `slopes`, `turtle` (Pair covered transitively).
+- `firefly` → `kind3` (Pair covered transitively).
+- `seq3`, `seq4`, `straight`, `scramble`, `miniscr` → `neighbors`.
+- `con3`, `con4` → `metronome` (same whole-number partition, difference +1).
+- `kind5` → `hop3`.
+- Split Power Anagrams into independent badges with directed exponent divisibility: 4→2; 6→2,3; 8→4; 9→3; 10→2,5; 12→4,6; 14→2,7; 15→3,5; 16→8; 18→6,9. Example 1279 earns square and cube anagrams but no higher-power anagram.
+- Split Power-of-two base digits: Base 4 0/1 and Base 8 0/1 independently cover Fibbinary and All-Number Hex; Base 16 0/1 covers Base 4 0/1 (and its targets transitively). Base 4 and Base 8 can both score, e.g. 64. Keep Fibbinary and All-Number Hex independent from one another. Reconsider Power of Two separately.
+
 ## Rejected for now — may be reconsidered
 Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Void (4) and Quadruple Nine → Contiguous Quads. User considers familiar 000/999 patterns particularly exciting and prefers their independent rewards. Related zero/nine proposals below are deferred on the same rationale, not individually rejected:
 - `void2` → `pair`, `cpair`

@@ -1,54 +1,102 @@
-# Evidence and supersession plan
+# Pending evidence and scoring suggestions
 
-## Priority 1 — infrastructure and clear color fixes
-- Preserve existing working witnesses, details, swatches, byte rows, ternary colors, and diagrams. Keep uniform decimal highlighting for badges without a better digit witness.
-- Separate evidence groups from rendering; allow explicit group color choices and representation rows. Distinguish absent witness logic (uniform default) from failed explicit witness (neutral, diagnostic).
-- Alternator: parity colors. Almost palindrome/echo: subdued matching portion and contrasting mismatched pair. Repeated blocks and mirrored positions: matching colors. Framed runs: include frames. Odd One Out: majority and exception. Base 0/1, binary palindrome, binary echo, fibbinary, hex palindrome: simple semantic colors. Preserve existing Meaningful Bytes.
-- Supersession: compute transitive closure of explicit directed rules, validate cycles. Do not activate new scoring rules yet; preserve current scores.
+This is a live backlog, not a history of completed work. The historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve current uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
 
-## Priority 2 — review before scoring changes
-Use RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md as candidate ledger, not an approved rule set. Prefer direct same-witness relationships: divisibility 9→3, nested prime types, hexagonal→triangular, repeated runs→shorter repetitions, nested substring references. Remove redundant transitive edges when applying. Review cross-family effects and test all rolls, including historical score compatibility. Keep discoveries independent of EP.
-More debatable: sequence→endpoint/neighbor/parity, zero/nine runs→many generic patterns, repunit→other representations, prime power→powerful, terminating→humble, perfect→harmonic divisor. Lowest confidence: highly composite→practical, superabundant→highly composite/practical, twice squared→Pythagorean, power of two→fibbinary/hex numbers (range-dependent or independent witnesses). Keep independent by default pending review. Existing family changes require separate balance decision.
+## Next step — finish priority 1 evidence audit
+Before new scoring changes or elaborate designs, implement the remaining simple color fixes below and verify actual witnesses, including non-decimal rows. Check the existing palette contrast for almost-palindrome/echo. Use representative browser examples if available. Then stop for a decision on priority 2.
 
-## Priority 3 — optional design work
-Annotations, graphs, equations with linked colors, arithmetic witnesses, RGB channel explanations, named CSS color names, written number evidence and more elaborate diagrams. Audit existing details before adding anything. No prime-permutation redesign. Keep existing missing-vowel details and base-palindrome rows. Rarity palette and plain-text details are not bugs; reconsider only as part of a coherent design. Do not force neutral decimal highlighting everywhere.
+- Binary Soul: separate 0/1 colors; Trinity/Quartet/Heterogeneous: distinct digit colors; Prime/Square/Cube/Composite Digits: distinct digit colors (optional allowed-set label).
+- Strobogrammatic: pair rotational counterparts including 6/9. Double Staircase: corresponding positions across identical halves.
+- Binary Blaze/Inferno: select longest qualifying run rather than all qualifying windows. Hex Words: highlight actual matched substring. Roman Mirror: mirrored Roman characters. Readable Bytes: linked byte/character colors; Unicode Soul: leading/continuation byte colors and code point.
+- Almost Palindrome/Echo: verify matching group is visually subdued relative to mismatch; current two groups do not guarantee this.
+- Finish incremental evidence refactor: explicit color choices instead of inference from predicate evidence, structured representation rows, shared predicate/witness functions where duplicated, overlapping groups via separate rows or outlines. Preserve existing output and neutral failure behavior. No wholesale redesign required.
 
-## Implementation status — 2026-11-30
-- Evidence grouping and transitive closure implemented; multicolor audit preserves single-color predicate substring witnesses. Repetition, framing, mirrored and repeated-block colors refined. Exhaustive decimal evidence check over all rolls and earned badges found zero empty or out-of-range groups. Browser and representation-row visual testing remain outstanding.
-- Approved high/fairly-high rules applied: 31 direct edges, exhaustively validated; perfect-power edges reduced transitively. All million scores recomputed; cutoffs 3560, 12498, 24117, 48717, 89524, 361948; cache version 11. Remaining debatable rules not activated.
-- Structured representation-row renderer, optional annotations and richer design work remain future tasks.
+## Priority 2 — pending scoring decisions
+No new rules approved in this section. Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
 
-## Detailed retained suggestion inventory
+- `el7` → `lucky7`
+- `repunit` → `pal`, `strobo`, `repdigitunlimited`
+- `echo` → `balanced`
+- `gapone` → `neighbors`
+- `neighborchain` → `alternator`, `turtle`
+- `homog` → `pair`, `cpair`, `pal`, `steps`, `slopes`, `turtle`
+- `firefly` → `duality`, `pair`, `kind3`
+- `zipper` → `duality`
+- `snake` → `pair`
+- `kind4` → `cpair`
+- `kind5` → `cpair`, `hop2`, `hop3`, `rhyme`, `pocket`
+- `framed3` → `hop2`
+- `framed4` → `hop2`, `miniecho`, `rhyme`, `pocket`
+- `run3` → `hop2`
+- `run4` → `hop2`, `miniecho`, `rhyme`, `pocket`
+- `run5` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
+- `run6` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
+- `fullhouse` → `pair`, `twopair`, `kind3`
+- `cfullhouse` → `pair`, `cpair`, `twopair`, `ctwopair`, `kind3`, `run3`, `hop2`
+- `miniecho` → `hop2`
+- `bookends` → `rhyme`
+- `mirrorbook` → `pair`
+- `pairedbook` → `pair`, `cpair`, `twopair`
+- `asc` → `grounded`, `groundedextreme`, `hetero`
+- `dec` → `liftoff`, `liftoffextreme`, `hetero`
+- `seq3` → `neighbors`, `miniscr`
+- `seq4` → `neighbors`, `miniscr`
+- `straight` → `neighbors`, `miniscr`
+- `seq6` → `alternator`, `neighbors`, `neighborchain`, `hetero`, `evensp`, `evenabs`, `turtle`, `scramble`, `miniscr`, `metronome`
+- `cascade` → `alternator`, `grounded`, `groundedextreme`, `neighbors`, `neighborchain`, `hetero`, `steps`, `turtle`, `scramble`, `con2c`
+- `waterfall` → `alternator`, `liftoff`, `liftoffextreme`, `neighbors`, `neighborchain`, `hetero`, `slopes`, `turtle`, `scramble`
+- `royal` → `neighbors`, `miniscr`, `con2c`, `con3c`, `con4c`
+- `scramble` → `neighbors`, `hetero`
+- `miniscr` → `neighbors`
+- `con2` → `neighbors`
+- `con2c` → `neighbors`
+- `con3` → `neighbors`, `metronome`
+- `con3c` → `neighbors`
+- `con4` → `neighbors`, `metronome`
+- `con4c` → `neighbors`
+- `void2` → `pair`, `cpair`
+- `void3` → `pair`, `cpair`, `kind3`, `run3`, `hop2`
+- `void4` → `pair`, `cpair`, `kind3`, `kind4`, `run3`, `run4`, `hop2`, `miniecho`, `rhyme`, `pocket`
+- `void5` → `pair`, `cpair`, `kind3`, `kind4`, `kind5`, `run3`, `run4`, `run5`, `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
+- `eon` → `pair`, `cpair`, `kind3`, `kind4`, `kind5`, `run3`, `run4`, `run5`, `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
+- `nine2` → `pair`, `cpair`
+- `nine3` → `pair`, `cpair`, `kind3`, `run3`, `hop2`
+- `nine4` → `pair`, `cpair`, `kind3`, `kind4`, `run3`, `run4`, `hop2`, `miniecho`, `rhyme`, `pocket`
+- `nine5` → `pair`, `cpair`, `kind3`, `kind4`, `kind5`, `run3`, `run4`, `run5`, `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
+- `base2` → `fibbin`, `hexnums`
+- `taxi` → `cubesum`
+- `terminating` → `humble`
+- `ppower` → `powerful`
+- `sphenic` → `sqfree`
+- `perfect` → `harmonicdivisor`
+- `oddone` → `duality`
+- `twotriples` → `pair`, `twopair`, `kind3`, `fullhouse`
+- `hcn` → `practical`
+- `super` → `hcn`, `practical`
+- `weird` → `abundant`
+- `sqtwice` → `pyth`
+- `multilingual` → `hexalpha`
+- `ctwotriples` → `kind3`, `run3`, `fullhouse`, `cfullhouse`, `hop2`
+- `con2two` → `neighbors`
+- `dodecahedral` → `tetra`
+- `zuckerman` → `digdiv`
+- `unearthedfossil` → `pow2`
+- `powersum6` → `cubesum`
+- `powersum9` → `cubesum`
+- `powersum12` → `cubesum`
+- `powersum15` → `cubesum`
+- `powersum18` → `cubesum`
 
-This inventory preserves the earlier review independently of chat history. Items below are proposals unless marked implemented or rejected. Audit the current code before implementing: existing evidence often already provides part of the suggested behavior. Priority 1 color work is partly implemented; priority 2 scoring candidates require the decisions in the supersession ledger; priority 3 visual designs are optional, not approved implementation work.
+Additional family restructuring proposals (not approved): Power Anagrams, Sum of Powers, Mirror Powers, power-of-two base digits, repeated digits, pairs, base mirrors; use directed exponent divisibility or actual implications where appropriate. Test balance separately. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
 
-### Digit evidence (priority 1 remaining audit)
-- Binary Soul: separate 0/1 colors. Flush: one parity color and parity label. Duality/Trinity/Quartet/Heterogeneous: distinct digit colors. Firefly and Odd One Out: majority versus singleton. Zipper: alternating digit colors. Snake Eyes: only the two ones. Lucky Seven: all sevens. Ghost/elemental: qualifying occurrence. Low Ball/High Roller: uniform. Prime/Square/Cube/Composite Digits: distinct digit colors and allowed set.
-- Pair and kinds: qualifying equal digits only. Runs: longest qualifying run. Framed pair/triple/quad: run versus frames; framed double: two runs and outer frames. Full House/Two Triples: color by value. Contiguous Three Pair: same color for repeated value. Hopscotch/Double Hop: qualifying positions. Echo/Mini Echo/Rhyme: corresponding positions. Bookends/Mirror Bookends/Paired Bookends/Pocket Mirror: corresponding positions. Almost Palindrome/Echo: matching portion visually subdued, mismatch contrasting. Strobogrammatic: rotational counterparts (6/9). Homogeneous: uniform. Many of these are implemented; verify rather than duplicate.
-- Alternator parity, Odd One Out, Echo, framing, longest runs, bookends, mini echo, rhyme and pocket mirror have received implementation changes. Verify actual palette contrast for almost-palindrome.
-- Evidence infrastructure: explicit color groups, shared predicate/witness functions, representation rows, overlapping groups via outlines or separate rows; no silent whole-number fallback for failed explicit witnesses. Uniform default remains approved. Existing multicolor audit is incremental, not a full structured renderer.
-
-### Sequence and partition designs (priority 3)
-- Ascension/Decay: rising/falling graph; Steps/Slopes include horizontal segments; Mountain/Valley two slope colors and turning point; Mesa/Canyon plateau; Hills/Dunes/Rollercoaster alternating slope colors.
-- Cascade/Waterfall signed unit differences; Neighbor Chain ±1 colors; Turtle −1/0/+1; Even Spacing signed difference; absolute spacing signed differences and common magnitude. Sequence 3–6 longest substring; Scramble/Mini Scramble sorted representation with linked colors; Digit Symphony five differences and sorted consecutive values. Grounded/Liftoff endpoints; extreme versions min/max; Gap One endpoints and difference; Neighbors qualifying pair and difference.
-- Consecutive Numbers +1 between colored terms; Metronome common difference; Crescendo multiplier; Fibonacci Chain addition relations; Ladder/Down first and second differences; Prime Mosaic three colored primes; Balanced halves and sums; Half Divisor halves and quotient; Sum Pairs/Complement corresponding pairs and sums; Double Identity sum/product substrings; Polydivisible progressive prefixes/divisors; Digit Quine position-to-count mapping; Juggler siteswap throw/landing diagram. Preserve existing equations and diagrams.
-
-### Other representations (simple colors priority 1 audit; designs priority 3)
-- Fibbinary only 1 bits; Blaze/Inferno longest 1-run; Rainbow eight patterns with counts/selectable matches; Binary Echo shortest period and corresponding colors; Binary Palindrome mirrored colors. Ternary Balance three colors and counts; ternary/base 0/1 consistent two colors. Base staircases ±1; base palindromes mirror colors; repdigits uniform. Hex Words actual matching substring; Exact/Five-Letter Hex Word whole word; All-Number/All-Letter Hex uniform hex; Multilingual distinct letters; Hex Palindrome mirrored; Hex Repdigit uniform. Roman Mirror mirrored Roman characters. Readable/Meaningful Bytes linked byte/character colors (Meaningful already exists). Unicode Soul leading/continuation bytes, character and code point. Pentomino link filled cells to bits. Neutral decimal representation is optional, not a universal requirement.
-- Keep existing base-palindrome rows; no mandatory collapsing.
-
-### Mathematical evidence (priority 3; often already present as text)
-- Prime factor count; Twin/Cousin/Sexy pair and distance; Safe/Sophie associated prime; Cunningham chain transformations; Mersenne/Fermat defining formula; Wilson congruence; Emirp linked reversal and primality; Palindromic Prime mirrored digits and primality; Reptend period and truncated reciprocal.
-- Prime Power base/exponent; Semiprime/Sphenic factors; Square-Free/Powerful exponents; Humble/Rough allowed factors; Terminating factorization/reciprocal; Deficient/Abundant/Highly Abundant divisor sum comparison; Perfect equality; Highly Composite divisor count and prior record; Superabundant ratio and prior record; Practical factorization criterion; Weird abundance and no divisor subset; Carmichael/Euler pseudoprime modular arithmetic; Smith linked digit sums; Harshad sum and quotient; Digit Divisor each distinct nonzero digit/quotient; Zuckerman product/quotient; Repdigit Factor actual multiple; Unlimited Repdigit Factor criterion or shortest length; Non-Repdigit Factor incompatible 2/5 powers; Harmonic Divisor count/sum/mean; Amicable reciprocal sums; Totient Square totient/root; Primary Pseudoperfect reciprocal sum. Compact notation for huge witnesses.
-- Perfect powers base/exponent; Ouroboros matching base/exponent; fixed-base powers exponent; Sum of Powers colored terms; Power Difference minuend/subtrahend; Power Anagrams linked digit occurrences; Fibonacci/Lucas neighboring terms/index; Catalan formula/index; Factorial index; Primorial consecutive primes; polygonal/polyhedral formula/index; Pythagorean triangle and primitive coprimality; Twice Squared/Taxicab both representations; Leyland exponentiated terms; Prime Sum number of terms; Partition/Subfactorial index.
-- Automorphic/Trimorphic matching suffix; Digital/Unearthed Fossil embedded substring; Narcissistic/Factorion/Disarium/Munchausen linked digit terms; Happy and persistence chains; Root Climber addition chain; Reverse Divisible/Engineer linked reversal; Rotational direction; Kaprekar Fixed Point sorted subtraction; Kaprekar Number square partitions; Mirror Powers reversal/addition/power; Odd Reflection resulting odd digits; Lychrel Escape first/final iteration and count.
-
-### Miscellaneous (priority 3 unless simple)
-- Light/Dark Mode lightness scale with cutoff and current roll; Pure Hue min/max RGB; Colorless matching channels; Named Color actual CSS name. Missing I/E/Both written number and absent letters; No Repeats distinct letters; Long Name boundaries/count. Average mean/sum/variance; Feather/Heavy sum and threshold; Blackjack/Perfect Ten addition; Spy Number sum/product. Length count; exact numbers uniform; constants/memes actual substring.
-- Rejected: prime permutation redesign. Keep missing-vowel evidence as-is. Rarity palette and plain text are not defects; optional coherent design improvements only.
-
-### Pending scoring decisions
-The full per-edge candidate list is in [the static supersession review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md). Compare its proposed edges against current SUPERSEDES closure and families; it predates approved changes. Pending candidates include Firefly→Duality/Pair/Kind3, Odd One Out/Zipper→Duality, Snake Eyes→Pair, Homogeneous→Pair/Contiguous Pair/Palindrome/Steps/Slopes/Turtle, Mini Echo→Hopscotch, Bookends→Rhyme, Mirror Bookends→Pair, Paired Bookends→Pair/Contiguous Pair/Two Pair, Echo→Balanced; full houses/two triples and framed runs→implied repetition components; zero/nine runs→generic repetition, hops, rhyme, pocket mirror; sequence/monotonicity/scramble→endpoint, neighbor, spacing, heterogeneity and progression badges; Gap One→Neighbors; Neighbor Chain→Alternator/Turtle.
-- Mathematical candidates not yet approved: Dodecahedral→Tetrahedral, Taxicab→Sum of Two Cubes, Twice Squared→Pythagorean, Highly Composite→Practical, Superabundant→Highly Composite/Practical, Zuckerman→Digit Divisor, Multilingual→All-Letter Hex, Terminating→Humble, Prime Power→Powerful, Sphenic→Square-Free, Weird→Abundant, Perfect→Harmonic Divisor, Unearthed Fossil→Square, higher sums of powers→lower sums when exponent divides. Primitive Pythagorean→Pythagorean already covered by family. Verify actual implications and current coverage before any change.
-- Reconsider existing families separately: Power Anagrams, Sum of Powers, Mirror Powers, power-of-two base digits, repeated digits, pairs, base mirrors. Use directed exponent divisibility or actual implications where appropriate; independent achievements may increase EP. No approval yet.
-- Keep independent properties by default: prime→square-free/deficient/repdigit factor, weird/pronic→even, perfect→triangular, cross-representation/color/language implications, incidental finite-range implications, exact-number references. Historical ledger contains individual decisions and is not a live ruleset.
+## Priority 3 — optional design improvements
+Only the incremental improvements beyond existing text/graphics are listed; do not recreate current evidence.
+- Sequence graphs: Ascension/Decay rising/falling; Steps/Slopes horizontal segments; Mountain/Valley two slope colors and turning point; Mesa/Canyon entire plateau; Hills/Dunes/Rollercoaster alternating slopes.
+- Inline signed differences: Cascade/Waterfall/Neighbor Chain (existing text), Turtle −1/0/+1, Even Spacing and Absolute Spacing; base staircases ±1. Scramble/Mini Scramble sorted representation with linked colors; Digit Symphony sorted differences alongside existing list; extreme endpoints min/max labels; Gap One/Neighbors difference.
+- Arithmetic annotations on existing colored terms: Consecutive Numbers +1, Metronome difference, Crescendo ratio, Fibonacci Chain additions, Ladder/Down first and second differences; Balanced sums, Half Divisor quotient, Sum Pairs/Complement common sum; Polydivisible progressive prefixes; Digit Quine position-to-count mapping; Juggler throw/landing diagram.
+- Binary Rainbow eight patterns with counts/selectable matches; Pentomino link grid cells to bit positions.
+- Mathematical witness enhancements: Prime factor count; Mersenne/Fermat defining formula; Wilson congruence; Reptend period and truncated reciprocal; prime chains linked transformations; Emirp linked reversal; prime factor exponents for Square-Free/Powerful, prime base/exponent for Prime Power, distinct factor colors for Semiprime/Sphenic, permitted factors for Humble/Rough, terminating reciprocal; divisor sum comparisons, Highly Composite prior record, Superabundant ratio/prior record, Practical criterion, Weird no divisor subset, Carmichael/Euler modular arithmetic; Smith linked digit sums, Digit Divisor each distinct nonzero digit/quotient, repdigit factor witness or shortest length, non-repdigit incompatible 2/5 powers. Compact notation for large witnesses.
+- Color-link existing equations: perfect powers base/exponent, Ouroboros matching base/exponent, fixed-base exponent, sums/differences of powers, power anagrams digit occurrences; Fibonacci/Lucas neighbors/index, Catalan formula/index, Factorial index, Primorial factors, polygonal/polyhedral formulas/index; Pythagorean triangle and primitive coprimality, two representations for Twice Squared/Taxicab (existing text), Leyland terms.
+- Digit transformation graphics: Automorphic/Trimorphic suffix, Digital Fossil square substring (already highlighted; link colors), Unearthed Fossil linked root, Narcissistic/Factorion/Disarium/Munchausen terms, Happy/persistence/Root Climber iteration steps (existing text), Reverse Divisible/Engineer linked reversal, Rotational direction, Kaprekar Fixed Point sorted digits, Kaprekar Number square partitions, Mirror Powers reversal/addition/power, Odd Reflection resulting digits. 
+- Named Color actual CSS name; Pure Hue min/max channels and Colorless matching channels visually; No Repeats distinct written letters; Long Name word boundaries; Average mean, Feather/Heavy threshold, Blackjack/Perfect Ten addition if not already present. Optional neutral decimal row for non-decimal properties; no global change.
+- Rarity palette and plain text are not bugs; revisit only in coherent design work. Badge organization and supersession visualization remain future design work.

@@ -2,22 +2,18 @@
 
 Live backlog only. Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
 
-## Next step — visual acceptance, then priority 2
-Use the non-recording Test a number feature at the bottom of the game. Check both themes: 123421 (Almost Palindrome), 123124 (Almost Echo), 123123 (Double Staircase), 2860 (Binary Echo), 909599 (Light Mode), 50000 (Dark Mode), 114415 (Hex Words), 16705 (Meaningful Bytes), 49824 (Unicode Soul), 190 (Roman Mirror), 4095 (Binary Inferno), 703710 (Multilingual), 260 (Ternary Balance), 0 and 999999 (endpoints). Check contrast, correct groups, wrapping, cutoff marker, and unchanged progress. Automated checks are not browser validation.
+## Next step — targeted regression check, then remaining scoring decisions
+Test 656598 for sibling badge cards (no nesting); 12321 and 123421 for midpoint and subtle mismatch tint; 49824 for UTF-8; 0 for CSS black; 999999 for independent Maximum and Heaviest; 1260 and 108135 for Vampire Number. Check both themes. Repunit→Palindrome/Strobogrammatic rejected; do not re-propose. Rhyme→Two Pair and Repunit→Homogeneous are conditional overlaps, not universal implications. Exact-number references should only suppress genuinely matching reference badges, not independent mathematical properties.
 
 ## Priority 2 — pending scoring decisions
-Recommended next batch, pending approval: repunit→pal, repunit→strobo; firefly→duality, oddone→duality, zipper→duality; miniecho→hop2; multilingual→hexalpha; sphenic→sqfree; zuckerman→digdiv; weird→abundant. These are structural implications, but some reward independent properties; keep the rest pending. Verify each edge against predicates and score impact before activation.
-
 No new rules approved in this section. Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
-
 - `el7` → `lucky7`
-- `repunit` → `pal`, `strobo`, `repdigitunlimited`
+- `repunit` → `repdigitunlimited`
 - `echo` → `balanced`
 - `gapone` → `neighbors`
 - `neighborchain` → `alternator`, `turtle`
 - `homog` → `pair`, `cpair`, `pal`, `steps`, `slopes`, `turtle`
-- `firefly` → `duality`, `pair`, `kind3`
-- `zipper` → `duality`
+- `firefly` → `pair`, `kind3`
 - `snake` → `pair`
 - `kind4` → `cpair`
 - `kind5` → `cpair`, `hop2`, `hop3`, `rhyme`, `pocket`
@@ -29,7 +25,6 @@ No new rules approved in this section. Current family coverage and explicit tran
 - `run6` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
 - `fullhouse` → `pair`, `twopair`, `kind3`
 - `cfullhouse` → `pair`, `cpair`, `twopair`, `ctwopair`, `kind3`, `run3`, `hop2`
-- `miniecho` → `hop2`
 - `bookends` → `rhyme`
 - `mirrorbook` → `pair`
 - `pairedbook` → `pair`, `cpair`, `twopair`
@@ -63,19 +58,14 @@ No new rules approved in this section. Current family coverage and explicit tran
 - `taxi` → `cubesum`
 - `terminating` → `humble`
 - `ppower` → `powerful`
-- `sphenic` → `sqfree`
 - `perfect` → `harmonicdivisor`
-- `oddone` → `duality`
 - `twotriples` → `pair`, `twopair`, `kind3`, `fullhouse`
 - `hcn` → `practical`
 - `super` → `hcn`, `practical`
-- `weird` → `abundant`
 - `sqtwice` → `pyth`
-- `multilingual` → `hexalpha`
 - `ctwotriples` → `kind3`, `run3`, `fullhouse`, `cfullhouse`, `hop2`
 - `con2two` → `neighbors`
 - `dodecahedral` → `tetra`
-- `zuckerman` → `digdiv`
 - `unearthedfossil` → `pow2`
 - `powersum6` → `cubesum`
 - `powersum9` → `cubesum`

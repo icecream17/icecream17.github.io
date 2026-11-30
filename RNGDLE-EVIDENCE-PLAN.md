@@ -3,21 +3,21 @@ Live backlog, plus explicitly labeled rejected/deferred ideas. Historical [impli
 ## Next step — targeted visual regression and remaining scoring decisions
 Test 1260 and 108135 for fang whitespace; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,389,955 EP (100 rolls). Homogeneous→Even Spacing is conditional. Check both themes.
 ## Priority 2 — pending scoring decisions
-Current family coverage, explicit transitive closure, and selected guaranteed co-earned suppressions have been removed from the historical proposed-edge list below. Sum of Powers and Power Anagrams are split by exponent divisibility; power-of-two base digit badges use directed implications (calculation version 17). Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
+Pending list excludes existing transitive coverage and proposals with zero incremental EP impact under current rules (audit below). Sum of Powers and Power Anagrams are split by exponent divisibility; power-of-two base digit badges use directed implications (calculation version 18). Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
 - `repunit` → `repdigitunlimited`
 - `snake` → `pair`
 - `kind4` → `cpair`
-- `kind5` → `cpair`, `hop2`, `rhyme`, `pocket`
-- `framed4` → `miniecho`, `rhyme`, `pocket`
-- `run4` → `miniecho`, `rhyme`, `pocket`
-- `run5` → `miniecho`, `rhyme`, `pocket`
-- `run6` → `miniecho`, `rhyme`, `pocket`
-- `asc` → `grounded`, `groundedextreme`, `hetero`
-- `dec` → `liftoff`, `liftoffextreme`, `hetero`
+- `kind5` → `pocket`
+- `framed4` → `miniecho`, `pocket`
+- `run4` → `miniecho`, `pocket`
+- `run5` → `miniecho`, `pocket`
+- `run6` → `pocket`
+- `asc` → `groundedextreme`, `hetero`
+- `dec` → `liftoffextreme`, `hetero`
 - `seq6` → `metronome`
-- `cascade` → `grounded`, `groundedextreme`, `neighbors`, `hetero`, `steps`, `scramble`, `con2c`
-- `waterfall` → `liftoff`, `liftoffextreme`, `neighbors`, `hetero`, `slopes`, `scramble`
-- `royal` → `neighbors`, `con2c`, `con3c`, `con4c`
+- `cascade` → `groundedextreme`, `scramble`
+- `waterfall` → `liftoffextreme`, `scramble`
+- `royal` → `con4c`
 - `con2` → `neighbors`
 - `con2c` → `neighbors`
 - `con3` → `neighbors`
@@ -31,14 +31,17 @@ Current family coverage, explicit transitive closure, and selected guaranteed co
 - `super` → `hcn`, `practical`
 - `sqtwice` → `pyth`
 - `con2two` → `neighbors`
-Additional family restructuring proposals (not approved): Mirror Powers, repeated digits, pairs, base mirrors; use directed exponent divisibility or actual implications where appropriate. Test balance separately. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
+Pairs split; Base-N Repdigit separated; higher base palindrome tiers and Repeated Digits remain families. Mirror Powers and Consecutive Numbers restructuring not approved. Full Repeated Digits split deferred by user; example 121113 earns Four of a Kind (8437 EP) and Framed Triple (6532 EP), currently only Four of a Kind scores. Keep existing family unless reconsidered. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
+### Version 18 transitivity and scoring audit
+Removed 13 redundant direct graph edges without changing closure: idempotent→pow2 through pow9, run5→hop3, hexrep→basepal3, seq3/seq4/straight→neighbors. 155 direct edges; 266 closure edges. Current three conditional rules all affect EP (rhyme→twopair: 29241 rolls; repunit→homog: 4; homog→evensp: 36). Same-family edges may propagate cross-family suppression, so do not delete them solely because of family membership.
+Pending historical proposals removed as already covered transitively: kind5→cpair/hop2. Additional proposals archived here as having zero incremental EP impact in v18 (not unconditional graph implications): kind5/framed4/run4/run5/run6→rhyme; run6→miniecho; asc→grounded; dec→liftoff; cascade→grounded/neighbors/hetero/steps/con2c; waterfall→liftoff/neighbors/hetero/slopes; royal→neighbors/con2c/con3c. Recheck if affected families or rules change.
 ### Next proposed batch (not approved)
-Same-family overlaps checked exhaustively against current predicates and baked counts.
-- Split Repeated digits into independent badges using existing explicit closure plus `kind5` → `run3` (guaranteed for at most six digits). Example 100010 earns Four of a Kind and Framed Triple independently; neither implies the other generally.
-- Split Pairs into independent badges using existing edges plus `twopair` → `pair`; `threepair` → `twopair`; `ctwopair` → `twopair`, `cpair`; `cthreepair` → `ctwopair`, `framedpair`; `frameddouble` → `ctwopair`, `framedpair`. Contiguous Three Pair does not imply Three Pair (112211). Consider conditional same-witness suppression separately.
-- Split Base Mirrors: `basepal7` → `basepal6` → `basepal5` → `basepal4` → `basepal3`; `baserep` → `basepal3`. Repdigit and 4+ base palindromes can score independently (21 qualifies for both).
-- Split Consecutive Numbers: `con4c` → `con3c` → `con2c`; `con2` → `con2c`; `con3` → `con3c`; `con4` → `con4c`; `con2two` → `con2c`. Consider conditional overlaps where the same partition qualifies (e.g. 1011) before implementation.
-- Mirror Powers: retain existing family or make a conditional rule for overlapping Mirror Power and Mirror Square (11 rolls); do not add an unconditional implication. No Mirror Cube overlap with these badges in current range.
+- Cascade→Ascension; Waterfall→Decay (30 and 35 qualifying rolls; strict unit steps imply strict monotonicity, unlike the already redundant Steps/Slopes proposals).
+- Sequence (6)→Metronome (9 rolls); Royal Flush→4 Consecutive Numbers (Contains) (20 rolls); consider independently rewarding recognizable Royal Flush pattern.
+- Four of a Kind→Contiguous Pair (valid for <=6 digits, affects 2187 rolls; finite-length/pigeonhole implication, optional).
+- Keep same-family Mini Echo→Rhyme, Base 9 0/1→Ternary 0/1, Even Spacing→Absolute Spacing, Deeply Grounded→Grounded, Maximum Liftoff→Liftoff, Repdigit Factor→Repdigit Factor (Any Length) implicit unless splitting their families; all implications verified. Do not add redundant edges without a purpose.
+- Consecutive Numbers restructure remains deferred: con4c→con3c→con2c, con2→con2c, con3→con3c, con4→con4c, con2two→con2c. Consider conditional overlap for same partition (1011). If approved, con2c→neighbors would cover all other proposed consecutive-number→neighbors edges transitively; consider gameplay redundancy before adopting.
+- Pairs: consider conditional cthreepair→threepair when co-earned (all three adjacent pairs distinct), and ctwopair vs framedpair/threepair same-witness overlaps separately; no new conditional approved.
 
 ## Rejected for now — may be reconsidered
 Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Void (4) and Quadruple Nine → Contiguous Quads. User considers familiar 000/999 patterns particularly exciting and prefers their independent rewards. Related zero/nine proposals below are deferred on the same rationale, not individually rejected:

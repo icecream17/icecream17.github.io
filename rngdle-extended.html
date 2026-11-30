@@ -43,7 +43,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .lightness-labels{display:flex;justify-content:space-between;margin-top:6px;opacity:.8}
 #testForm{display:flex;gap:8px;align-items:center}#testNumber{min-width:0;width:180px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}#testForm button{padding:8px 16px}#testResults .sup{opacity:1}#testResults .sup .t,#testResults .sup .ep{opacity:.55}
 .badge-group{min-width:0}.covered{margin:4px 0 10px 14px;padding-left:10px;border-left:2px solid var(--line)}.covered summary{cursor:pointer;color:var(--mut);font-size:12px;padding:5px 0}.covered .b{margin-top:6px}
-:root{--c6:#b14fd1}.covered{margin-top:2px;margin-bottom:2px}
+:root{--c6:#ffb6bb}.covered{margin-top:2px;margin-bottom:2px}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
@@ -958,7 +958,7 @@ function rollPreview(n,record=false){
   const orphan=[];for(const b of hits){if(roots.includes(b))continue;const seen=new Set([b.id]);let frontier=[b],owner;while(frontier.length&&!owner){const next=[];for(const c of frontier)for(const a of hits)if(!seen.has(a.id)&&covers(a,c)){seen.add(a.id);next.push(a)}owner=roots.find(a=>seen.has(a.id));frontier=next}if(owner)children.get(owner.id).push(b);else orphan.push(b)}
   const fold=bs=>bs.map(b=>'<details class="covered"><summary>Covers '+esc(b.name)+'</summary>'+cards.get(b.id)+'</details>').join('');
   const html=roots.map(b=>'<div class="badge-group">'+cards.get(b.id)+fold(children.get(b.id))+'</div>').join('')+fold(orphan);
-  let rar='';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="color:${tierCol(RC[i])}">${RN[i]}</span> roll`}
+  let rar='';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="${i===7?'color:#ffb6bb;text-shadow:1px 1px 2px pink,#ffcc00 1px 0 10px;':'color:'+tierCol(RC[i])}">${RN[i]}</span> roll`}
   const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
   return {total,html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
     (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered by a higher badge in the same series or explicitly superseded by another earned badge.</p>':'')};

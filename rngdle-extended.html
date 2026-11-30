@@ -176,11 +176,12 @@ function reverseAddResult(n,limit=100){
   }
   return null;
 }
-const mirrorSum=x=>x.mirrorSum??(x.mirrorSum=x.n+rev(x.n));
+const reversed=x=>x.reversed??=rev(x.n);
+const mirrorSum=x=>x.mirrorSum??(x.mirrorSum=x.n+reversed(x));
 // Different starting numbers with the same first sum share their remaining trajectory.
 const mirrorEscapeCache=new Map();
 function mirrorEscape(x){
-  if(x.n===rev(x.n))return false;
+  if(x.n===reversed(x))return false;
   const v=mirrorSum(x);
   if(!mirrorEscapeCache.has(v)){
     const r=reverseAddResult(v,99);
@@ -367,7 +368,7 @@ B('','balanced','Balanced','Even length; the two halves have equal digit sums.',
 B('Repeated blocks','echo','Echo','Even length; the two halves are identical.',x=>x.L%2===0&&x.s.slice(0,x.L/2)===x.s.slice(x.L/2)),
 B('grounded','grounded','Grounded','First digit is smaller than the last.',x=>x.L>1&&x.d[0]<x.d[x.L-1]),B('grounded','groundedextreme','Deeply Grounded','Starts at its unique minimum digit and ends at its unique maximum.',x=>x.L>1&&x.d[0]<x.d[x.L-1]&&x.d[0]===Math.min(...x.d)&&x.d[x.L-1]===Math.max(...x.d)&&x.cnt[x.d[0]]===1&&x.cnt[x.d[x.L-1]]===1),B('liftoff','liftoff','Liftoff','First digit is larger than the last.',x=>x.L>1&&x.d[0]>x.d[x.L-1]),B('liftoff','liftoffextreme','Maximum Liftoff','Starts at its unique maximum digit and ends at its unique minimum.',x=>x.L>1&&x.d[0]>x.d[x.L-1]&&x.d[0]===Math.max(...x.d)&&x.d[x.L-1]===Math.min(...x.d)&&x.cnt[x.d[0]]===1&&x.cnt[x.d[x.L-1]]===1),
 B('','gapone','Gap One','First and last digits differ by exactly 1.',x=>x.L>1&&Math.abs(x.d[0]-x.d[x.L-1])===1),
-B('neighbors','neighbors','Neighbors','Contains two digits that are adjacent in value.',x=>x.L>1&&x.cnt.some((c,i)=>c&&x.cnt[i+1])),B('neighbors','neighborchain','Neighbor Chain','Every adjacent pair differs by exactly 1 (at least two digits).',x=>x.L>1&&x.d.every((d,i)=>!i||Math.abs(d-x.d[i-1])===1)),
+B('neighbors','neighbors','Neighbors','Contains two digits differing by exactly 1, not necessarily next to each other.',x=>x.L>1&&x.cnt.some((c,i)=>c&&x.cnt[i+1])),B('neighbors','neighborchain','Neighbor Chain','Every adjacent pair differs by exactly 1 (at least two digits).',x=>x.L>1&&x.d.every((d,i)=>!i||Math.abs(d-x.d[i-1])===1)),
 // ---- variety
 ...F('variety',[['homog','Homogeneous','Every digit is the same (2+ digits).',x=>x.L>1&&x.u===1],['duality','Duality','Exactly 2 distinct digits.',x=>x.u===2&&x.L>1],['trinity','Trinity','Exactly 3 distinct digits.',x=>x.u===3],['quartet','Quartet','Exactly 4 distinct digits.',x=>x.u===4]]),
 B('','hetero','Heterogeneous','All digits distinct (2+ digits).',x=>x.L>1&&x.u===x.L),
@@ -396,10 +397,10 @@ B('','strobo','Strobogrammatic','Reads the same after a 180° rotation, using 0,
 ...F('hills',[['hills','Hills','Digits strictly alternate rising and falling (3+ digits).',x=>x.L>2&&zig(x.d)],['roller','Rollercoaster','Strictly alternating for 5 moves in a row: up, down, up, down, up (or the reverse).',x=>x.L>=6&&zig(x.d)],
  ['dunes','Dunes','Digits alternate rising and falling; flat stretches allowed (3+ digits).',x=>{if(x.L<3)return false;const g=[];for(let i=1;i<x.L;i++){const v=Math.sign(x.d[i]-x.d[i-1]);if(v)g.push(v)}return g.length>1&&g.every((v,i)=>!i||v!==g[i-1])}]]),
 ...F('Consecutive digits',[
- ['seq3','Sequence (3)','Contains a run of at least three digits stepping up or down by 1.',x=>seqLen(x.d)>=3],
- ['seq4','Sequence (4)','Contains a run of at least four digits stepping up or down by 1.',x=>seqLen(x.d)>=4],
- ['straight','Straight','Contains a run of at least five digits stepping up or down by 1.',x=>seqLen(x.d)>=5],
- ['seq6','Sequence (6)','All six digits step up by 1 or all six step down by 1.',x=>seqLen(x.d)>=6],
+ ['seq3','Sequence (3)','Contains a run of at least three digits stepping up or down by 1.',x=>(x.seqLen??=seqLen(x.d))>=3],
+ ['seq4','Sequence (4)','Contains a run of at least four digits stepping up or down by 1.',x=>(x.seqLen??=seqLen(x.d))>=4],
+ ['straight','Straight','Contains a run of at least five digits stepping up or down by 1.',x=>(x.seqLen??=seqLen(x.d))>=5],
+ ['seq6','Sequence (6)','All six digits step up by 1 or all six step down by 1.',x=>(x.seqLen??=seqLen(x.d))>=6],
  ['royal','Royal Flush','Contains 56789.',has('56789')],
 ]),
 B('','sflush','Straight Flush','Contains 13579, 97531, 02468 or 86420.',any(['13579','97531','02468','86420'])),
@@ -409,7 +410,7 @@ B('','sflush','Straight Flush','Contains 13579, 97531, 02468 or 86420.',any(['13
 ]),
 B('','turtle','Turtle','At least two digits, with adjacent digits differing by at most 1.',x=>x.L>1&&adj(x.d,(a,b)=>Math.abs(b-a)<=1)),
 ...F('Scrambles',[
- ['scramble','Scramble','At least two distinct digits that sort into consecutive values.',x=>x.L>1&&scr(x.d,0,x.L)],
+ ['scramble','Scramble','All digits are distinct and sort into consecutive values (at least two digits).',x=>x.L>1&&scr(x.d,0,x.L)],
  ['miniscr','Mini Scramble','Contains a block of 3–5 distinct digits that sort into consecutive values.',x=>{for(let k=3;k<=Math.min(5,x.L);k++)for(let i=0;i+k<=x.L;i++)if(scr(x.d,i,k))return true;return false}],
 ]),
 B('','metronome','Metronome','Splits into at least three terms of 1–3 digits with a fixed nonzero difference.',x=>terms(x.s,(a,b)=>b!==a&&(v=>v+b-a))),
@@ -474,7 +475,7 @@ B('','sexy','Sexy Prime','A prime exactly 6 away from another prime.',x=>isP(x.n
 B('','safe','Safe Prime','A prime p where (p−1)/2 is also prime.',x=>isP(x.n)&&isP((x.n-1)/2)),
 ...F('Cunningham chain',[['sophie','Sophie Germain Prime','A prime p where 2p+1 is also prime.',x=>isP(x.n)&&isP8(2*x.n+1)],
  ['cunn3','Cunningham Chain (3)','p, 2p+1 and 4p+3 are all prime.',x=>isP(x.n)&&isP8(2*x.n+1)&&isP8(4*x.n+3)],['cunn4','Cunningham Chain (4)','p, 2p+1, 4p+3 and 8p+7 are all prime.',x=>isP(x.n)&&isP8(2*x.n+1)&&isP8(4*x.n+3)&&isP8(8*x.n+7)]]),
-...F('primedigits',[['emirp','Emirp','A prime whose reversal is a different prime.',x=>isP(x.n)&&rev(x.n)!==x.n&&isP(rev(x.n))],['palprime','Palindromic Prime','A prime that reads the same backwards.',x=>isP(x.n)&&x.s===[...x.s].reverse().join('')]]),
+...F('primedigits',[['emirp','Emirp','A prime whose reversal is a different prime.',x=>isP(x.n)&&reversed(x)!==x.n&&isP(reversed(x))],['palprime','Palindromic Prime','A prime that reads the same backwards.',x=>isP(x.n)&&x.s===[...x.s].reverse().join('')]]),
 B('','reptend','Full Reptend Prime','A prime p where 1/p repeats with period p-1.',x=>reptend(x.n)),
 B('','twinsand','Twin Sandwich','Sits between twin primes: n-1 and n+1 are both prime.',x=>isP(x.n-1)&&isP(x.n+1)),
 B('','terminating','Terminating Decimal','1/n terminates (n = 2^a·5^b).',x=>{let m=x.n;if(m<1)return false;while(m%2===0)m/=2;while(m%5===0)m/=5;return m===1}),
@@ -510,7 +511,7 @@ B('','fibchain','Fibonacci Chain','Splits into at least four terms of 1–3 digi
 B('','twotriples','Two Triples','Two different digits, each appearing exactly three times.',x=>x.L===6&&x.cnt.filter(c=>c===3).length===2),
 B('','heavymetal','Heavy Metal','Exactly three 6s and every other digit is 0.',x=>x.L>=3&&x.cnt[6]===3&&x.cnt[0]===x.L-3),
 B('','sqprod','Square Product','The digit product is a perfect square (and not zero).',x=>{const p=x.d.reduce((a,b)=>a*b,1);if(!p)return false;const r=Math.round(Math.sqrt(p));return r*r===p}),
-...F('persist',[['per3','Persistent','Multiplying digits repeatedly takes 3+ steps to reach one digit.',x=>mper(x.n)>=3],['per5','Tenacious','Multiplicative persistence of 5 or more.',x=>mper(x.n)>=5],['per7','Relentless','Multiplicative persistence of 7 or more.',x=>mper(x.n)>=7]]),
+...F('persist',[['per3','Persistent','Multiplying digits repeatedly takes 3+ steps to reach one digit.',x=>(x.mper??=mper(x.n))>=3],['per5','Tenacious','Multiplicative persistence of 5 or more.',x=>(x.mper??=mper(x.n))>=5],['per7','Relentless','Multiplicative persistence of 7 or more.',x=>(x.mper??=mper(x.n))>=7]]),
 B('','aper3','Root Climber','Adding digits repeatedly takes 3+ steps to reach one digit.',x=>aper(x.n)>=3),
 B('','binpal','Binary Palindrome','Its binary form reads the same backwards.',x=>{const b=x.n.toString(2);return b===[...b].reverse().join('')}),
 B('','fibbin','Fibbinary','Its binary form has no two adjacent 1s.',x=>(x.n&(x.n>>1))===0),
@@ -525,11 +526,11 @@ B('','weird','Weird Number','Abundant, but no subset of its distinct proper divi
 B('','practical','Practical Number','For a positive roll n, every smaller positive integer k < n is the sum of distinct divisors of n.',x=>practical(x.n)),
 B('','carmichael','Carmichael Number','A composite that passes the Fermat primality test for every base coprime to it.',x=>carm(x.n)),
 B('','euler2','Euler Pseudoprime','An odd composite that passes the Euler–Jacobi primality test in base 2.',x=>euler2(x.n)),
-B('','revdiv','Reverse Divisible','A multiple of its own reversal (no trailing zero, not a palindrome).',x=>{const r=rev(x.n);return x.n%10!==0&&r!==x.n&&r>0&&x.n%r===0}),
+B('','revdiv','Reverse Divisible','A multiple of its own reversal (no trailing zero, not a palindrome).',x=>{const r=reversed(x);return x.n%10!==0&&r!==x.n&&r>0&&x.n%r===0}),
 B('','digdiv','Digit Divisor','A positive roll divisible by each of its nonzero digits.',x=>x.n>0&&x.d.every(v=>v===0||x.n%v===0)),
 B('','sqtwice','Twice Squared','A sum of two positive squares in 2+ different ways.',x=>sq2[x.n]>=2),
 B('','totsq','Totient Square','Euler’s totient φ(n) is a perfect square.',x=>{if(x.n<1)return false;const r=Math.round(Math.sqrt(phi[x.n]));return r*r===phi[x.n]}),
-B('','powerful','Powerful Number','Every prime factor appears at least squared.',x=>{if(x.n<1)return false;let m=x.n;while(m>1){const p=spf[m];let e=0;while(m%p===0){m/=p;e++}if(e<2)return false}return true}),
+B('','powerful','Powerful Number','A positive integer whose prime factors all have exponent at least 2 (including 1).',x=>{if(x.n<1)return false;let m=x.n;while(m>1){const p=spf[m];let e=0;while(m%p===0){m/=p;e++}if(e<2)return false}return true}),
 B('','humble','Humble Number','Only prime factors 2, 3, 5 and 7.',x=>{if(x.n<1)return false;let m=x.n;for(const p of[2,3,5,7])while(m%p===0)m/=p;return m===1}),
 B('','rough','Rough Number','Greater than 1, with every prime factor at least 100.',x=>x.n>1&&spf[x.n]>=100),
 // ---- other bases
@@ -541,30 +542,30 @@ B('','rough','Rough Number','Greater than 1, with every prime factor at least 10
 B('','hexalpha','All-Letter Hex','Every hexadecimal digit is A through F.',x=>/^[a-f]+$/.test(hex(x))),
 B('','readablebytes','Readable Bytes','Its big-endian binary representation, padded to whole bytes, decodes entirely to printable ASCII (including spaces).',x=>{let n=x.n;do{const b=n&255;if(b<32||b>126)return false;n>>>=8}while(n);return true}),
 B('readablebytes','meaningfulbytes','Meaningful Bytes','Its big-endian bytes decode to exactly two ASCII letters forming a curated recognizable word, abbreviation or STEM symbol (case-sensitive).',isSet(MEANINGFUL_BYTES)),
-B('','lightmode','Light Mode','Its base-100 RGB color has HSL lightness of at least 88%.',x=>{const rgb=badgeRGB(x.n);return 100*(Math.max(...rgb)+Math.min(...rgb))>=88*510}),
+B('','lightmode','Light Mode','Its base-100 RGB color has HSL lightness of at least 88%.',x=>{const rgb=x.rgb??=badgeRGB(x.n);return 100*(Math.max(...rgb)+Math.min(...rgb))>=88*510}),
 B('','primemosaic','Prime Mosaic','Splits into three distinct two-digit primes.',x=>{const s=String(x.n);if(s.length!==6)return false;const a=+s.slice(0,2),b=+s.slice(2,4),c=+s.slice(4);return a!==b&&a!==c&&b!==c&&MOSAIC_PRIMES.has(a)&&MOSAIC_PRIMES.has(b)&&MOSAIC_PRIMES.has(c)}),
 B('','doubleidentity','Double Identity','Contains both its digit sum and nonzero digit product as decimal substrings.',x=>{const s=String(x.n);let a=0,b=1;for(const d of s){a+=+d;b*=+d}return b>0&&s.includes(String(a))&&s.includes(String(b))}),
 B('','average','Average','Its digit sum is 27 and population variance is in [6, 7), the most populated individual integer-width buckets across all rolls.',x=>{const s=String(x.n),l=s.length;let a=0,b=0;for(const c of s){a+=+c;b+=c*c}return a===27&&l*b-a*a>=6*l*l&&l*b-a*a<7*l*l}),
 B('','digitsymphony','Digit Symphony','Has five distinct adjacent absolute differences forming a consecutive set.',x=>{if(x.L!==6)return false;const d=x.d.slice(1).map((c,i)=>Math.abs(c-x.d[i]));return new Set(d).size===5&&Math.max(...d)-Math.min(...d)===4}),
 B('','multilingual','Multilingual','Its hexadecimal representation is five distinct letters A–F (contains only letters).',x=>{const h=x.n.toString(16);return h.length===5&&/^[a-f]+$/.test(h)&&new Set(h).size===5}),
 B('','binaryrainbow','Binary Rainbow','Every three-bit pattern occurs at least twice in its unpadded binary representation (overlap allowed).',x=>{const s=x.n.toString(2);for(let i=0;i<8;i++){const p=i.toString(2).padStart(3,'0');if(s.indexOf(p)===s.lastIndexOf(p))return false}return true}),
-B('','colorless','Colorless','Its base-100 RGB color has equal red, green and blue channels (achromatic).',x=>{const [r,g,b]=badgeRGB(x.n);return r===g&&g===b}),
+B('','colorless','Colorless','Its base-100 RGB color has equal red, green and blue channels (achromatic).',x=>{const [r,g,b]=x.rgb??=badgeRGB(x.n);return r===g&&g===b}),
 B('','idempotent','Idempotent','Its square equals itself: n² = n.',x=>x.n*x.n===x.n),
 B('','vampire','Vampire Number','An even-length number equal to the product of two half-length fangs using exactly its digits; the fangs cannot both end in zero.',x=>VAMPIRE_WITNESS.has(x.n)),
 B('','namedcolor','Named Color','Its base-100 RGB color exactly matches a CSS named color.',x=>CSS_NAMED_RGB.has(badgeHexColor(x.n))),
-B('','purehue','Pure Hue','Its base-100 RGB color has exactly 100% HSL saturation and 50% lightness.',x=>{const rgb=badgeRGB(x.n);return Math.min(...rgb)===0&&Math.max(...rgb)===255}),
+B('','purehue','Pure Hue','Its base-100 RGB color has exactly 100% HSL saturation and 50% lightness.',x=>{const rgb=x.rgb??=badgeRGB(x.n);return Math.min(...rgb)===0&&Math.max(...rgb)===255}),
 B('binaryblaze','binaryblaze','Binary Blaze','Its binary representation contains at least eight consecutive ones.',x=>x.n.toString(2).includes('11111111')),B('binaryblaze','binaryinferno','Binary Inferno','Contains at least twelve consecutive binary ones.',x=>x.n.toString(2).includes('111111111111')),
-B('','darkmode','Dark Mode','Its base-100 RGB color has HSL lightness of at most 16%.',x=>{const rgb=badgeRGB(x.n);return 100*(Math.max(...rgb)+Math.min(...rgb))<=16*510}),
+B('','darkmode','Dark Mode','Its base-100 RGB color has HSL lightness of at most 16%.',x=>{const rgb=x.rgb??=badgeRGB(x.n);return 100*(Math.max(...rgb)+Math.min(...rgb))<=16*510}),
 B('','unicodesoul','Unicode Soul','Its big-endian bytes decode to one printable non-ASCII UTF-8 character (letter, mark, number, punctuation, symbol or space).',x=>{const n=x.n,a=n>>>8,b=n&255;if(a<194||a>223||b<128||b>191)return false;return /[\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}]/u.test(String.fromCharCode(((a&31)<<6)|(b&63)))}),
 B('','romanmirror','Roman Mirror','Its standard Roman numeral (1–3,999) is a palindrome.',x=>{let n=x.n;if(n<1||n>3999)return false;let s='';for(const [v,r] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){s+=r;n-=v}return s===[...s].reverse().join('')}),
-B('','digitquine','Digit Quine','Each decimal digit gives the number of occurrences of its zero-based position in the entire number.',x=>{const s=String(x.n);for(let i=0;i<s.length;i++){let c=0;for(const d of s)if(+d===i)c++;if(+s[i]!==c)return false}return true}),
+B('','digitquine','Digit Quine','Each decimal digit gives the number of occurrences of its zero-based position in the entire number.',x=>x.d.every((v,i)=>v===x.cnt[i])),
 B('','digitalfossil','Digital Fossil','Its decimal digits occur in its square before the end (at least two digits).',x=>x.L>=2&&String(x.n*x.n).slice(0,-1).includes(x.s)),
 B('','disarium','Disarium','Equals the sum of its digits raised to their one-based positions (at least two digits).',x=>x.L>=2&&x.d.reduce((a,v,i)=>a+v**(i+1),0)===x.n),
 B('','munchausen','Munchausen','Equals the sum of its digits raised to themselves, with 0^0 defined as 0 (at least two digits).',x=>x.L>=2&&x.d.reduce((a,v)=>a+(v?v**v:0),0)===x.n),
-B('polydivisible','polydiv4','Polydivisible (4)','Its first 4 decimal prefixes of length j are divisible by j.',x=>x.L>=4&&polyPrefix(x.s,4)),
-B('polydivisible','polydiv5','Polydivisible (5)','Its first 5 decimal prefixes of length j are divisible by j.',x=>x.L>=5&&polyPrefix(x.s,5)),
-B('polydivisible','polydiv6','Polydivisible (6)','Its first 6 decimal prefixes of length j are divisible by j.',x=>x.L>=6&&polyPrefix(x.s,6)),
-B('','juggler','Juggler','A nonconstant decimal siteswap juggling pattern of at least three digits.',x=>isJuggler(x)),
+B('polydivisible','polydiv4','Polydivisible (4)','At least four digits; each of the first four prefixes is divisible by its length.',x=>x.L>=4&&polyPrefix(x.s,4)),
+B('polydivisible','polydiv5','Polydivisible (5)','At least five digits; each of the first five prefixes is divisible by its length.',x=>x.L>=5&&polyPrefix(x.s,5)),
+B('polydivisible','polydiv6','Polydivisible (6)','Six digits; each prefix is divisible by its length.',x=>x.L>=6&&polyPrefix(x.s,6)),
+B('','juggler','Juggler','A nonconstant repeating decimal siteswap juggling pattern of at least three throws; landing beats must be distinct modulo the pattern length.',x=>isJuggler(x)),
 B('','pentomino','Pentomino','Exactly five 1-bits form an edge-connected shape in a diagonal binary grid.',x=>isPentomino(x.n)),
 B('','kaprekarfixed','Kaprekar Fixed Point','Subtracting its ascending digit arrangement from its descending arrangement gives the original positive number.',x=>isKaprekarFixed(x)),
 B('','ctwotriples','Two Contiguous Triples','Two adjacent runs of three equal digits, with different digits in each run.',x=>adjRuns(x,2,3)),
@@ -591,7 +592,7 @@ B('','zuckerman','Zuckerman Number','At least two digits, no zero digits, divisi
 ...slices('grav','grav','Gravitational','gravitational constant (SI)','667430',4),
 ...slices('ln2','ln2','ln(2)','ln(2)','693147',4),
 ...slices('planck','planck','Planck','Planck constant (SI)','662607',4),
-B('','reverseengineer','Reverse Engineer','Multiplication by an integer greater than 1 reverses its decimal digits.',x=>x.n>0&&rev(x.n)>x.n&&rev(x.n)%x.n===0),
+B('','reverseengineer','Reverse Engineer','Multiplication by an integer greater than 1 reverses its decimal digits.',x=>x.n>0&&reversed(x)>x.n&&reversed(x)%x.n===0),
 B('','lychrelescape','Lychrel Escape','First reaches a palindrome after 50–100 reverse-and-add iterations.',x=>mirrorEscape(x)),
 B('','oddreflection','Odd Reflection','No trailing zero; adding its decimal reversal produces only odd digits.',x=>x.n%10!==0&&/^[13579]+$/.test(String(mirrorSum(x)))),
 ...F('mirror powers',[
@@ -1008,7 +1009,7 @@ function supersessionClosure(rules){
  function visit(id){if(visiting.has(id))throw Error('Supersession cycle: '+id);if(result[id])return result[id];visiting.add(id);const targets=new Set();for(const t of rules[id]||[]){targets.add(t);for(const u of visit(t))targets.add(u)}visiting.delete(id);return result[id]=[...targets]}
  for(const id of Object.keys(rules))visit(id);return result;
 }
-const CONDITIONAL_SUPERSEDES=[['rhyme','twopair'],['repunit','homog'],['homog','evensp'],['cthreepair','threepair'],['base3','base01_9'],['base2','base01_4'],['base2','base01_8'],['base2','base01_16'],['neighborchain','evenabs']];
+const CONDITIONAL_SUPERSEDES=[['rhyme','twopair'],['repunit','homog'],['homog','evensp'],['cthreepair','threepair'],['base3','base01_9'],['base2','base01_4'],['base2','base01_8'],['base2','base01_16'],['neighborchain','evenabs'],...['base2','base3','base5','base7'].map(id=>[id,'ppower']),['pal','mirrorbook'],['pal','pair'],...['pow2','pow3','pow5','pow7'].map(id=>[id,'powerful'])];
 const SUPERSEDES_CLOSURE=supersessionClosure(SUPERSEDES);
 // Family edges run from higher EP to lower EP, breaking ties by badge order.
 const BADGE_ORDER=Object.fromEntries(BADGES.map((b,i)=>[b.id,i]));
@@ -1052,11 +1053,11 @@ function cutsOf(out){const a=Float64Array.from(out).sort();return[.01,.5,.75,.9,
 //=== BADGES_END =====================================================
 // Pre-calculated counts out of 1,000,000 and roll-rarity cutoffs (auto-filled; missing entries are computed on load).
 const PRECALC={"len1":10,"dig0":1,"even":500000,"div3":333334,"div7":142858,"div9":111112,"div11":90910,"div12":83334,"div13":76924,"digitsdiv3":4096,"digitsdiv4":729,"ghost":323848,"lowball":15625,"binary":64,"feather":37500,"spy":99,"pal":1999,"strobo":199,"clean":100000,"pow2":1000,"pow3":100,"pow4":32,"pow5":16,"pow6":10,"pow7":8,"pow8":6,"pow9":5,"pow10":4,"pow11":4,"pow12":4,"pow13":3,"pow14":3,"pow15":3,"pow16":3,"pow17":3,"pow18":3,"pow19":3,"fib":30,"tri":1414,"pronic":1000,"penta":817,"hexa":708,"tetra":181,"narc":21,"auto":12,"cubedig":729,"sqdig":4096,"binpal":2000,"fibbin":17711,"colorless":100,"namedcolor":31,"darkmode":17152,"hexnums":100000,"tern01":8192,"base01_4":1024,"base01_5":512,"base01_6":256,"base01_7":256,"base01_8":128,"base01_9":128,"base01_16":32,"repdigitunlimited":830001,"repdigitfactor":270,"norepeats":16,"dig1":1,"odd":500000,"void":597870,"el1":354294,"repunit":6,"ouro":7,"base2":20,"base3":13,"base5":9,"base7":8,"base10":6,"lucas":29,"catalan":13,"factorial":9,"primorial":8,"factorion":4,"happy":143070,"harshad":95427,"terminating":99,"sqfree":607926,"deficient":752451,"sqprod":57240,"hcn":38,"super":31,"practical":97384,"digdiv":29950,"totsq":9060,"powerful":2026,"humble":1272,"doubleidentity":140,"romanmirror":18,"starnumber":408,"subfactorial":8,"partitionnumber":60,"dig2":1,"el2":354294,"prime":78498,"sophie":7746,"cunn3":1187,"cunn4":159,"palprime":113,"primedig":5460,"cubesum":4354,"primesum":546,"mirrorsquare":1094,"primarypseudo":5,"dig3":1,"el3":354294,"mersenne":7,"fermat":5,"twin":16337,"cousin":16287,"basepal3":2814,"baserep":1821,"binecho":1048,"dig4":1,"el4":354294,"smith":29928,"twinsand":8169,"ppower":236,"semi":210035,"compdig":5460,"mirrorcube":20,"palbase3":2097,"dig5":1,"el5":354294,"highroller":19530,"semiclean":100000,"wilson":3,"sexy":29872,"safe":4324,"pyth":721371,"primitivepyth":87881,"palbase4":1996,"dig6":1,"el6":354294,"perfect":4,"octahedral":113,"harmonicdivisor":30,"palbase5":2219,"dig7":1,"lucky7":468559,"el7":354294,"reptend":29500,"powerdifference":8472,"foursq":166664,"palbase6":2061,"dig8":1,"el8":354294,"mirrorpower":65,"palbase7":2809,"dig9":1,"el9":354294,"kaprekarnumber":49,"palbase8":2456,"len2":90,"alternator":35145,"liftoff":499995,"liftoffextreme":20769,"gapone":188887,"neighbors":896109,"neighborchain":448,"duality":4617,"hetero":168561,"zipper":405,"dec":837,"slopes":7992,"waterfall":35,"turtle":2773,"scramble":4401,"halfdiv":6631,"hexalpha":8034,"digitalfossil":37,"palbase9":2090,"notrepdigitfactor":169999,"flush":35145,"balanced":51036,"echo":999,"homog":45,"snake":47139,"pair":831429,"cpair":402129,"steps":4995,"zuckerman":467,"ternbalance":24284,"grounded":399996,"groundedextreme":10452,"asc":456,"cascade":30,"con2":998,"con2c":387897,"abundant":247544,"icosahedral":73,"oddreflection":18720,"emirp":11184,"leyland":35,"hexpal":4145,"hexrep":59,"powersum4":459,"complement":999,"squareanagram":145819,"poweranagram4":4749,"tenner":2997,"dodecahedral":59,"basepal4":271,"poweranagram5":1845,"trimorphic":61,"quarter":10000,"sphenic":206964,"pentomino":304,"readablebytes":9120,"powersum5":114,"basepal5":69,"per3":222224,"mean":49401,"meanx":3,"exactmeme":26,"cubeanagram":17692,"poweranagram6":818,"semicent":10000,"sqtwice":112267,"a51":49401,"a51x":1,"powersum6":43,"s67":49401,"s67x":3,"nice":49401,"nicex":3,"weird":1765,"threeq":10000,"e86":49401,"e86x":3,"disarium":8,"nine2":10000,"purehue":594,"len3":900,"void2":35919,"century":9999,"oddone":1458,"almostpal":42930,"unearthedfossil":8,"hop2":335700,"valley":23817,"canyon":84432,"hills":136950,"dunes":285090,"evenabs":1099,"ori":3979,"orix":1,"sandwich":66420,"rough":120759,"trinity":79056,"miniscr":172077,"kind3":149886,"run3":35919,"evensp":116,"juggler":18967,"mountain":16992,"mesa":63762,"veryabundant":20176,"seq3":58287,"metronome":5847,"con3":97,"con3c":29234,"crescendo":161,"poweranagram9":303,"powersum7":25,"poweranagram7":984,"basestep5":4,"aper3":194445,"boil":7956,"amicable":82,"basestep4":1,"basepal6":6,"binaryblaze":23787,"powersum8":14,"poweranagram8":644,"e3":3999,"e":4,"abs0":3999,"abs0x":1,"basepal7":2,"basestep6":9,"pi3":3999,"pi":4,"noscope":1,"fullcircle":2777,"xbox":3999,"cal":3999,"calx":2,"blackjack":39662,"err":3979,"errx":1,"bot":3999,"botx":2,"f451":3999,"f451x":1,"basestep7":16,"kaprekarfixed":4,"semimill":1000,"powersum9":9,"carmichael":43,"euler2":114,"devil":3700,"devilx":2,"heavymetal":20,"basestep8":22,"per5":31592,"wysi":3979,"wysix":2,"jp3":3700,"jpx":1,"em":3999,"emx":2,"basestep9":28,"nine3":1000,"len4":9000,"firefly":1215,"void3":2700,"millennium":999,"almostecho":25920,"twopair":265518,"framedpair":227448,"mirrorbook":9990,"pocket":47088,"cshift":1863,"ladder":13830,"missingvowel":30101,"agent":2889,"miniecho":27000,"rhyme":53406,"bookends":9990,"sumpairs":5585,"fibchain":119,"con2two":26452,"polydiv4":41625,"quartet":344736,"powersum10":5,"poweranagram10":64,"reverseengineer":6,"ctwopair":25272,"pairedbook":8991,"kind4":11853,"run4":2700,"fibslice4":300,"fibslice":3,"digitquine":3,"dstair":120,"ladderdown":2977,"seq4":3860,"con4":8,"con4c":1900,"poweranagram13":23,"leet":300,"leetx":1,"root24":299,"root2":3,"phi4":300,"phi":3,"taxi":43,"moon":300,"moonx":1,"bb":300,"orwell":1,"y2k":300,"y2kx":1,"missinge":380,"missingboth":30,"powersum11":5,"poweranagram11":76,"e4":300,"wysi4":560,"pi4":300,"munchausen":1,"average":7492,"poweranagram12":196,"binaryinferno":1000,"powersum12":4,"mean4":299,"basestep16":47,"semiepoch":100,"avo":300,"avox":3,"tau4":300,"tau":3,"planck4":300,"planck":3,"grav4":300,"grav":3,"s6767":299,"ln24":300,"ln2":3,"nice4":299,"hell":300,"hellx":1,"jp4":280,"boob":300,"boobx":3,"powersum13":2,"revdiv":6,"konami":300,"nine4":100,"len5":90000,"void4":180,"epoch":99,"framed3":15309,"fullhouse":41715,"hop3":18810,"polydiv5":8250,"lychrelescape":3206,"cfullhouse":3321,"kind5":504,"run5":180,"fibslice5":20,"straight":220,"poweranagram14":119,"sflush":69,"root25":20,"phi5":20,"powersum14":2,"meaningfulbytes":400,"limit325":20,"limit32":2,"hexwords":269,"hexwordx":17,"poweranagram15":119,"e5":20,"pi5":20,"powersum15":2,"poweranagram16":29,"antifallacy5":20,"antifallacy":2,"funny2":60,"funny1":2,"unicodesoul":1821,"semieon":10,"royal":20,"gamma5":20,"gamma":2,"boob58":20,"tau5":20,"powersum16":2,"hexword5":7,"planck5":20,"grav5":20,"per7":2450,"ln25":20,"jp5":19,"boob85":20,"heavy":5005,"nine5":10,"len6":900000,"void5":9,"eon":9,"framed4":729,"twotriples":810,"frameddouble":6561,"threepair":9720,"digitsymphony":15250,"roller":114381,"primepermutations":150660,"poweranagram17":299,"polydiv6":1200,"primeassembly":20760,"rotdiv":8,"primeconvention":6360,"hello":9,"cthreepair":729,"ctwotriples":81,"run6":9,"primemosaic":7980,"poweranagram18":179,"seq6":9,"primelegion":1440,"primesupreme":720,"powersum17":2,"binaryrainbow":18548,"cyclic":1,"longname":6237,"poweranagram19":179,"always":2,"powersum18":2,"lightspeed":1,"heavier":210,"multilingual":600,"lightmode":7428,"jp6":1,"konamix":1,"colossal":999,"maximum":1,"heaviest":1,"vampire":155,"idempotent":2};
-const CUTS=[3463,12272,23842,48307,88963,359017,33371202];
+const CUTS=[3463,12272,23842,48307,88657,358847,33371202];
 // Bump when existing badge rules, scoring, or their helper functions change.
-const CALC_VERSION=21;
+const CALC_VERSION=22;
 // Bind baked cutoffs to the badge IDs and rule version used to calculate them.
-const BAKED_VERSION=21;
+const BAKED_VERSION=22;
 
 (()=>{
 const $=id=>document.getElementById(id);

@@ -668,7 +668,7 @@ const epOf=(counts,id)=>counts[id]?Math.round(100/(counts[id]/N)):0;
 function tally(list,counts,from,to){for(let n=from;n<to;n++){const x=ctx(n);for(const b of list)if(b.fn(x))counts[b.id]=(counts[b.id]||0)+1}}
 // Explicit directed supersession: all earned badges remain discoveries; only EP is suppressed.
 // Rules are curated, not inferred from incidental finite-range implications.
-const SUPERSEDES={firefly:['oddone'],oddone:['duality'],zipper:['duality'],multilingual:['hexalpha'],zuckerman:['digdiv'],sphenic:['sqfree'],miniecho:['hop2'],rhyme:['twopair'],repunit:['homog'],weird:['abundant'],"div9":["div3"],"hexa":["tri"],"hello":["hell"],"bot":["mean"],"funny2":["nice","bot"],"palprime":["prime","pal"],"run3":["kind3","cpair"],"run4":["kind4","run3"],"run5":["kind5","run4"],"run6":["run5"],"kind3":["pair"],"kind4":["kind3"],"kind5":["kind4"],"cpair":["pair"],"framedpair":["cpair"],"framed3":["run3"],"framed4":["run4"],"twin":["prime"],"cousin":["prime"],"sexy":["prime"],"safe":["prime"],"sophie":["prime"],"cunn3":["prime"],"cunn4":["prime"],"emirp":["prime"],"reptend":["prime"],"hexrep":["baserep","basepal3"]};
+const SUPERSEDES={firefly:['oddone'],oddone:['duality'],zipper:['duality'],multilingual:['hexalpha'],zuckerman:['digdiv'],sphenic:['sqfree'],miniecho:['hop2'],weird:['abundant'],"div9":["div3"],"hexa":["tri"],"hello":["hell"],"bot":["mean"],"funny2":["nice","bot"],"palprime":["prime","pal"],"run3":["kind3","cpair"],"run4":["kind4","run3"],"run5":["kind5","run4"],"run6":["run5"],"kind3":["pair"],"kind4":["kind3"],"kind5":["kind4"],"cpair":["pair"],"framedpair":["cpair"],"framed3":["run3"],"framed4":["run4"],"twin":["prime"],"cousin":["prime"],"sexy":["prime"],"safe":["prime"],"sophie":["prime"],"cunn3":["prime"],"cunn4":["prime"],"emirp":["prime"],"reptend":["prime"],"hexrep":["baserep","basepal3"]};
 for(let e=2;e<=19;e++){const targets=[];for(let k=2;k<e;k++)if(e%k===0&&!Array.from({length:e-k-1},(_,i)=>k+i+1).some(j=>e%j===0&&j%k===0))targets.push('pow'+k);if(targets.length)SUPERSEDES['pow'+e]=targets}
 function supersessionClosure(rules){
  const result={},visiting=new Set();
@@ -679,6 +679,8 @@ const SUPERSEDES_CLOSURE=supersessionClosure(SUPERSEDES);
 function score(hits,ep){
   const suppressed=new Set();
   const earned=new Set(hits.map(b=>b.id));
+  // Conditional overlap rules: these sources do not imply the target on every roll.
+  for(const [a,b] of [['rhyme','twopair'],['repunit','homog']])if(earned.has(a)&&earned.has(b))suppressed.add(b);
   for(const b of hits)for(const id of SUPERSEDES_CLOSURE[b.id]||[])if(earned.has(id))suppressed.add(id);
   const best={},winners={};
   for(const b of hits){if(suppressed.has(b.id))continue;const e=ep[b.id]||0;if(e>(best[b.fam]||0)){best[b.fam]=e;winners[b.fam]=b.id}}
@@ -727,7 +729,7 @@ try{
 }catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 // Version and full badge definition signature prevent stale calculated odds/cutoffs.
-const cacheSignature=JSON.stringify([CALC_VERSION,BADGES.map(b=>[b.id,b.fam,String(b.fn)]),SUPERSEDES,PRECALC,CUTS]);
+const cacheSignature=JSON.stringify([CALC_VERSION,BADGES.map(b=>[b.id,b.fam,String(b.fn)]),SUPERSEDES,12,PRECALC,CUTS]);
 const validCount=v=>natural(v)&&v<=N;
 const validCuts=v=>Array.isArray(v)&&v.length===6&&v.every((c,i)=>natural(c)&&(!i||c>=v[i-1]));
 let cache=null;

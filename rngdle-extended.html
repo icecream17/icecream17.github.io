@@ -432,7 +432,7 @@ B('','agent','Secret Agent','Contains 007.',has('007')),
 ...F('ultimeme',[['funny2','Funny Numbers','Contains both 69 and 420.',x=>x.s.includes('69')&&x.s.includes('420')],['funny1','Funny Number','Exactly 69420 or 42069.',isSet(new Set([69420,42069]))]]),
 B('','cyclic','Cyclic','Exactly 142857, the cyclic number.',x=>x.n===142857),
 // ---- powers & famous sequences
-...Array.from({length:18},(_,i)=>{const e=i+2,S=pw(e);return B('power','pow'+e,`${ord(e)} Power`,`Of the form n^${e}.`,isSet(S))}),
+...Array.from({length:18},(_,i)=>{const e=i+2,S=pw(e);return B('','pow'+e,`${ord(e)} Power`,`Of the form n^${e}.`,isSet(S))}),
 B('power','ouro','Ouroboros','Of the form n^n.',isSet(seq(i=>i**i))),
 ...[[2,'Two'],[3,'Three'],[5,'Five'],[7,'Seven'],[10,'Ten']].map(([b,nm])=>B('','base'+b,`Power of ${nm}`,`Of the form ${b}^n.`,isSet(seq(i=>b**i)))),
 B('','fib','Fibonacci Number','In the Fibonacci sequence.',isSet(FIB)),B('','lucas','Lucas Number','In the Lucas sequence.',isSet(LUC)),B('','catalan','Catalan Number','A Catalan number.',isSet(CAT)),
@@ -492,7 +492,7 @@ B('','sqprod','Square Product','The digit product is a perfect square (and not z
 ...F('persist',[['per3','Persistent','Multiplying digits repeatedly takes 3+ steps to reach one digit.',x=>mper(x.n)>=3],['per5','Tenacious','Multiplicative persistence of 5 or more.',x=>mper(x.n)>=5],['per7','Relentless','Multiplicative persistence of 7 or more.',x=>mper(x.n)>=7]]),
 B('','aper3','Root Climber','Adding digits repeatedly takes 3+ steps to reach one digit.',x=>aper(x.n)>=3),
 B('','binpal','Binary Palindrome','Its binary form reads the same backwards.',x=>{const b=x.n.toString(2);return b===[...b].reverse().join('')}),
-B('','fibbin','Fibbinary','Its binary form has no two adjacent 1s.',x=>(x.n&(x.n>>1))===0),
+B('Power-of-two base digits','fibbin','Fibbinary','Its binary form has no two adjacent 1s.',x=>(x.n&(x.n>>1))===0),
 // ---- number theory (round 2)
 B('','cubesum','Sum of Cubes','A sum of two positive cubes.',isSet(CUBESUM)),
 B('','powerdifference','Difference of Like Powers','Of the form nᵏ − cᵏ for integers n > c ≥ 1 and k ≥ 3.',isSet(POWER_DIFFERENCES)),
@@ -558,7 +558,6 @@ B('','kaprekarnumber','Kaprekar Number','Its square splits into a left part and 
 B('','leyland','Leyland Number','Of the form a^b + b^a, with distinct integer bases greater than 1.',x=>leylandWitness.has(x.n)),
 ...['dodecahedral','octahedral','icosahedral'].map(id=>B('',id,id[0].toUpperCase()+id.slice(1)+' Number','A nontrivial '+id+' figurate number (index at least 2).',x=>figurateNew.get(id).has(x.n))),
 B('','subfactorial','Subfactorial','Counts derangements of k objects, for k at least 2.',x=>derangementIndex.has(x.n)),
-B('','selfdescribing','Self-Describing Number','Digit at position i (starting at zero) counts occurrences of i in the roll.',x=>x.d.every((v,i)=>v===x.cnt[i])&&x.cnt.slice(x.L).every(v=>v===0)),
 B('','harmonicdivisor','Harmonic Divisor Number','A positive integer greater than 1 whose divisors have integer harmonic mean.',x=>x.n>1&&(x.n*dc[x.n])%sig[x.n]===0),
 B('','partitionnumber','Partition Number','Counts unordered integer partitions of a positive integer.',x=>partitionIndex.has(x.n)),
 B('','zuckerman','Zuckerman Number','At least two digits, no zero digits, divisible by the product of its digits.',x=>x.L>=2&&!x.cnt[0]&&x.n%x.d.reduce((a,b)=>a*b,1)===0),
@@ -578,7 +577,7 @@ B('','oddreflection','Odd Reflection','No trailing zero; adding its decimal reve
  ['mirrorpower','Mirror Power','Adding its decimal reversal produces a perfect fourth or higher power greater than 1.',x=>MIRROR_POWERS[2].has(mirrorSum(x))],
 ]),
 B('','primarypseudo','Primary Pseudoperfect','The reciprocals of its distinct prime factors plus its own reciprocal sum to 1 (n > 1).',x=>primaryPseudo(x.n)),
-B('','hexnums','All-Number Hex','Every hexadecimal digit is 0 through 9.',x=>/^\d+$/.test(hex(x))),
+B('Power-of-two base digits','hexnums','All-Number Hex','Every hexadecimal digit is 0 through 9.',x=>/^\d+$/.test(hex(x))),
 ...[3,4,5,6,7,8,9].map(base=>B('',`palbase${base}`,`Base ${base} Palindrome`,
   `Its base-${base} representation has at least two digits and reads the same backwards.`,x=>multiPalindrome(x.n.toString(base)))),
 ...F('hex mirrors',[
@@ -591,14 +590,14 @@ B('','hexnums','All-Number Hex','Every hexadecimal digit is 0 through 9.',x=>/^\
  ...[4,5,6,7].map(k=>['basepal'+k,`Base-N Palindrome (${k})`,`A multi-digit palindrome in at least ${k} bases from 2 to 36.`,x=>basePalindromes[x.n]>=k]),
 ]),
 B('','ternbalance','Ternary Balance','Base 3 has equal counts of 0, 1 and 2.',ternaryBalance),
-B('','tern01','Ternary 0/1','Every digit in base 3 is 0 or 1.',x=>!ternary(x).includes('2')),
-B('','base01_4','Base 4 0/1','Every digit in base 4 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(4))),
+B('Power-of-three base digits','tern01','Ternary 0/1','Every digit in base 3 is 0 or 1.',x=>!ternary(x).includes('2')),
+B('Power-of-two base digits','base01_4','Base 4 0/1','Every digit in base 4 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(4))),
 B('','base01_5','Base 5 0/1','Every digit in base 5 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(5))),
 B('','base01_6','Base 6 0/1','Every digit in base 6 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(6))),
 B('','base01_7','Base 7 0/1','Every digit in base 7 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(7))),
-B('','base01_8','Base 8 0/1','Every digit in base 8 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(8))),
-B('','base01_9','Base 9 0/1','Every digit in base 9 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(9))),
-B('','base01_16','Base 16 0/1','Every digit in base 16 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(16))),
+B('Power-of-two base digits','base01_8','Base 8 0/1','Every digit in base 8 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(8))),
+B('Power-of-three base digits','base01_9','Base 9 0/1','Every digit in base 9 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(9))),
+B('Power-of-two base digits','base01_16','Base 16 0/1','Every digit in base 16 is 0 or 1.',x=>/^[01]+$/.test(x.n.toString(16))),
 B('','binecho','Binary Echo','Its entire binary representation consists of at least two copies of a shorter block.',x=>{const bits=x.n.toString(2);return (bits+bits).slice(1,-1).includes(bits)}),
 ...F('Repdigit factors',[
  ['repdigitunlimited','Repdigit Factor (Any Length)','Zero, or a divisor of a positive decimal repdigit of any length.',x=>dividesRepdigit(x.n)],
@@ -654,7 +653,18 @@ const RNAME=['Common','Uncommon','Rare','Epic','Anomaly','Mythic'];
 const epOf=(counts,id)=>counts[id]?Math.round(100/(counts[id]/N)):0;
 // Pass 1: counts. Pass 2: total EP per number (family de-dup) for roll-rarity cutoffs.
 function tally(list,counts,from,to){for(let n=from;n<to;n++){const x=ctx(n);for(const b of list)if(b.fn(x))counts[b.id]=(counts[b.id]||0)+1}}
-function score(hits,ep){const best={};for(const b of hits){const e=ep[b.id]||0;if(e>(best[b.fam]||0))best[b.fam]=e}let t=0;for(const k in best)t+=best[k];return{best,total:t}}
+// Explicit directed supersession: all earned badges remain discoveries; only EP is suppressed.
+// Rules are curated, not inferred from incidental finite-range implications.
+const SUPERSEDES={hexrep:['baserep','basepal3']};
+for(let e=2;e<=19;e++){const targets=[];for(let k=2;k<e;k++)if(e%k===0)targets.push('pow'+k);if(targets.length)SUPERSEDES['pow'+e]=targets}
+function score(hits,ep){
+  const suppressed=new Set();
+  for(const b of hits)for(const id of SUPERSEDES[b.id]||[])suppressed.add(id);
+  const best={},winners={};
+  for(const b of hits){if(suppressed.has(b.id))continue;const e=ep[b.id]||0;if(e>(best[b.fam]||0)){best[b.fam]=e;winners[b.fam]=b.id}}
+  let total=0;for(const k in best)total+=best[k];
+  return {best,total,winners,suppressed};
+}
 function singleDigitCap(list,ep){
   let max=0;
   for(let n=2;n<=9;n++){
@@ -674,12 +684,12 @@ function scoreRange(list,ep,out,from,to){
 function cutsOf(out){const a=Float64Array.from(out).sort();return[.01,.5,.75,.9,.95,.99].map(p=>a[Math.floor(p*(a.length-1))])}
 //=== BADGES_END =====================================================
 // Pre-calculated counts out of 1,000,000 and roll-rarity cutoffs (auto-filled; missing entries are computed on load).
-const PRECALC={"len1":10,"len2":90,"len3":900,"len4":9000,"len5":90000,"len6":900000,"dig0":1,"dig1":1,"dig2":1,"dig3":1,"dig4":1,"dig5":1,"dig6":1,"dig7":1,"dig8":1,"dig9":1,"colossal":999,"maximum":1,"even":500000,"odd":500000,"div3":333334,"div7":142858,"div9":111112,"div11":90910,"div12":83334,"div13":76924,"digitsdiv3":4096,"digitsdiv4":729,"lucky7":468559,"void":597870,"ghost":323848,"el1":354294,"el2":354294,"el3":354294,"el4":354294,"el5":354294,"el6":354294,"el7":354294,"el8":354294,"el9":354294,"lowball":15625,"highroller":19530,"binary":64,"repunit":6,"flush":35145,"alternator":35145,"feather":37500,"blackjack":39662,"tenner":2997,"heavy":5005,"heavier":210,"heaviest":1,"spy":99,"balanced":51036,"echo":999,"grounded":399996,"groundedextreme":10452,"liftoff":499995,"liftoffextreme":20769,"gapone":188887,"neighbors":896109,"neighborchain":448,"homog":45,"duality":4617,"trinity":79056,"quartet":344736,"hetero":168561,"firefly":1215,"zipper":405,"snake":47139,"pair":831429,"cpair":402129,"twopair":265518,"ctwopair":25272,"threepair":9720,"cthreepair":729,"framedpair":227448,"frameddouble":6561,"kind3":149886,"kind4":11853,"kind5":504,"framed3":15309,"framed4":729,"run3":35919,"run4":2700,"run5":180,"run6":9,"fullhouse":41715,"cfullhouse":3321,"hop2":335700,"hop3":18810,"miniecho":27000,"rhyme":53406,"bookends":9990,"mirrorbook":9990,"pairedbook":8991,"pocket":47088,"pal":1999,"strobo":199,"asc":456,"dec":837,"steps":4995,"slopes":7992,"mountain":16992,"valley":23817,"mesa":63762,"canyon":84432,"hills":136950,"roller":114381,"dunes":285090,"seq3":58287,"seq4":3860,"straight":220,"seq6":9,"cascade":30,"waterfall":35,"royal":20,"sflush":69,"evensp":116,"evenabs":1099,"turtle":2773,"scramble":4401,"miniscr":172077,"metronome":5847,"crescendo":161,"con2":998,"con2c":387897,"con3":97,"con3c":29234,"con4":8,"con4c":1900,"clean":100000,"void2":35919,"century":9999,"semicent":10000,"void3":2700,"millennium":999,"semimill":1000,"void4":180,"epoch":99,"semiepoch":100,"void5":9,"eon":9,"semieon":10,"semiclean":100000,"quarter":10000,"threeq":10000,"nine2":10000,"nine3":1000,"nine4":100,"nine5":10,"pi3":3999,"pi4":300,"pi5":20,"pi":4,"e3":3999,"e4":300,"e5":20,"e":4,"tau4":300,"tau5":20,"tau":3,"phi4":300,"phi5":20,"phi":3,"root24":299,"root25":20,"root2":3,"nice":49401,"nice4":299,"nicex":3,"bot":3999,"botx":2,"mean":49401,"mean4":299,"meanx":3,"wysi":3979,"wysi4":560,"wysix":2,"exactmeme":26,"s67":49401,"s6767":299,"s67x":3,"jp3":3700,"jp4":280,"jp5":19,"jp6":1,"jpx":1,"devil":3700,"devilx":2,"leet":300,"leetx":1,"hell":300,"hellx":1,"hello":9,"boob":300,"boob85":20,"boob58":20,"boobx":3,"em":3999,"emx":2,"err":3979,"errx":1,"ori":3979,"orix":1,"cal":3999,"always":2,"calx":2,"e86":49401,"e86x":3,"bb":300,"orwell":1,"agent":2889,"funny2":60,"funny1":2,"cyclic":1,"pow2":1000,"pow3":100,"pow4":32,"pow5":16,"pow6":10,"pow7":8,"pow8":6,"pow9":5,"pow10":4,"pow11":4,"pow12":4,"pow13":3,"pow14":3,"pow15":3,"pow16":3,"pow17":3,"pow18":3,"pow19":3,"ouro":7,"base2":20,"base3":13,"base5":9,"base7":8,"base10":6,"fib":30,"lucas":29,"catalan":13,"factorial":9,"primorial":8,"tri":1414,"pronic":1000,"penta":817,"hexa":708,"tetra":181,"taxi":43,"narc":21,"factorion":4,"auto":12,"happy":143070,"harshad":95427,"smith":29928,"prime":78498,"mersenne":7,"fermat":5,"wilson":3,"twin":16337,"cousin":16287,"sexy":29872,"safe":4324,"sophie":7746,"cunn3":1187,"cunn4":159,"emirp":11184,"palprime":113,"reptend":29500,"twinsand":8169,"terminating":99,"sqfree":607926,"ppower":236,"semi":210035,"sphenic":206964,"deficient":752451,"abundant":247544,"veryabundant":20176,"perfect":4,"y2k":300,"y2kx":1,"moon":300,"moonx":1,"f451":3999,"f451x":1,"a51":49401,"a51x":1,"konami":300,"konamix":1,"lightspeed":1,"avo":300,"avox":3,"abs0":3999,"abs0x":1,"boil":7956,"dstair":120,"sandwich":66420,"cshift":1863,"rotdiv":8,"sumpairs":5585,"complement":999,"oddone":1458,"almostpal":42930,"almostecho":25920,"primedig":5460,"compdig":5460,"cubedig":729,"sqdig":4096,"halfdiv":6631,"ladder":13830,"ladderdown":2977,"fibchain":119,"twotriples":810,"heavymetal":20,"sqprod":57240,"per3":222224,"per5":31592,"per7":2450,"aper3":194445,"binpal":2000,"fibbin":17711,"cubesum":4354,"powerdifference":8472,"pyth":721371,"primitivepyth":87881,"foursq":166664,"hcn":38,"super":31,"weird":1765,"practical":97384,"carmichael":43,"euler2":114,"revdiv":6,"digdiv":29950,"sqtwice":112267,"totsq":9060,"powerful":2026,"humble":1272,"rough":120759,"hexwords":269,"hexwordx":17,"hexword5":7,"hexalpha":8034,"readablebytes":9120,"lightmode":7428,"primemosaic":7980,"doubleidentity":140,"average":7492,"digitsymphony":15250,"multilingual":600,"binaryrainbow":18548,"colorless":100,"namedcolor":31,"purehue":594,"binaryblaze":23787,"binaryinferno":1000,"darkmode":17152,"unicodesoul":1821,"romanmirror":18,"digitquine":3,"digitalfossil":37,"disarium":8,"munchausen":1,"polydiv4":41625,"polydiv5":8250,"polydiv6":1200,"juggler":18967,"pentomino":304,"kaprekarfixed":4,"ctwotriples":81,"noscope":1,"fullcircle":2777,"xbox":3999,"con2two":26452,"primesum":546,"starnumber":408,"amicable":82,"trimorphic":55,"kaprekarnumber":49,"leyland":35,"dodecahedral":59,"octahedral":113,"icosahedral":73,"subfactorial":8,"selfdescribing":3,"harmonicdivisor":30,"partitionnumber":60,"zuckerman":467,"limit325":20,"limit32":2,"antifallacy5":20,"antifallacy":2,"fibslice4":300,"fibslice5":20,"fibslice":3,"gamma5":20,"gamma":2,"grav4":300,"grav5":20,"grav":3,"ln24":300,"ln25":20,"ln2":3,"planck4":300,"planck5":20,"planck":3,"reverseengineer":6,"lychrelescape":3206,"oddreflection":18720,"mirrorsquare":1094,"mirrorcube":20,"mirrorpower":65,"primarypseudo":5,"hexnums":100000,"palbase3":2097,"palbase4":1996,"palbase5":2219,"palbase6":2061,"palbase7":2809,"palbase8":2456,"palbase9":2090,"hexpal":4145,"hexrep":59,"basepal3":2814,"baserep":1821,"basepal4":271,"basepal5":69,"basepal6":6,"basepal7":2,"ternbalance":24284,"tern01":8192,"base01_4":1024,"base01_5":512,"base01_6":256,"base01_7":256,"base01_8":128,"base01_9":128,"base01_16":32,"binecho":1048,"repdigitunlimited":830001,"repdigitfactor":270,"notrepdigitfactor":169999,"missingvowel":30101,"unearthedfossil":8,"powersum4":459,"powersum5":114,"powersum6":43,"powersum7":25,"powersum8":14,"powersum9":9,"powersum10":5,"powersum11":5,"powersum12":4,"powersum13":2,"powersum14":2,"powersum15":2,"powersum16":2,"powersum17":2,"powersum18":2,"basestep4":1,"basestep5":4,"basestep6":9,"basestep7":16,"basestep8":22,"basestep9":28,"basestep16":47,"missinge":380,"missingboth":30,"norepeats":16,"longname":6237,"primepermutations":150660,"primeassembly":20760,"primeconvention":6360,"primelegion":1440,"primesupreme":720,"squareanagram":145819,"cubeanagram":17692,"poweranagram4":4749,"poweranagram5":1845,"poweranagram6":818,"poweranagram7":984,"poweranagram8":644,"poweranagram9":303,"poweranagram10":64,"poweranagram11":76,"poweranagram12":196,"poweranagram13":23,"poweranagram14":119,"poweranagram15":119,"poweranagram16":29,"poweranagram17":299,"poweranagram18":179,"poweranagram19":179,"meaningfulbytes":400};
-const CUTS=[3573,12637,24385,49027,89769,362455];
+const PRECALC={"len1":10,"dig0":1,"even":500000,"div3":333334,"div7":142858,"div9":111112,"div11":90910,"div12":83334,"div13":76924,"digitsdiv3":4096,"digitsdiv4":729,"ghost":323848,"lowball":15625,"binary":64,"feather":37500,"spy":99,"pal":1999,"strobo":199,"clean":100000,"pow2":1000,"pow3":100,"pow4":32,"pow5":16,"pow6":10,"pow7":8,"pow8":6,"pow9":5,"pow10":4,"pow11":4,"pow12":4,"pow13":3,"pow14":3,"pow15":3,"pow16":3,"pow17":3,"pow18":3,"pow19":3,"fib":30,"tri":1414,"pronic":1000,"penta":817,"hexa":708,"tetra":181,"narc":21,"auto":12,"cubedig":729,"sqdig":4096,"binpal":2000,"fibbin":17711,"colorless":100,"namedcolor":31,"darkmode":17152,"hexnums":100000,"tern01":8192,"base01_4":1024,"base01_5":512,"base01_6":256,"base01_7":256,"base01_8":128,"base01_9":128,"base01_16":32,"repdigitunlimited":830001,"repdigitfactor":270,"norepeats":16,"dig1":1,"odd":500000,"void":597870,"el1":354294,"repunit":6,"ouro":7,"base2":20,"base3":13,"base5":9,"base7":8,"base10":6,"lucas":29,"catalan":13,"factorial":9,"primorial":8,"factorion":4,"happy":143070,"harshad":95427,"terminating":99,"sqfree":607926,"deficient":752451,"sqprod":57240,"hcn":38,"super":31,"practical":97384,"digdiv":29950,"totsq":9060,"powerful":2026,"humble":1272,"doubleidentity":140,"romanmirror":18,"starnumber":408,"subfactorial":8,"partitionnumber":60,"dig2":1,"el2":354294,"prime":78498,"sophie":7746,"cunn3":1187,"cunn4":159,"palprime":113,"primedig":5460,"cubesum":4354,"primesum":546,"mirrorsquare":1094,"primarypseudo":5,"dig3":1,"el3":354294,"mersenne":7,"fermat":5,"twin":16337,"cousin":16287,"basepal3":2814,"baserep":1821,"binecho":1048,"dig4":1,"el4":354294,"smith":29928,"twinsand":8169,"ppower":236,"semi":210035,"compdig":5460,"mirrorcube":20,"palbase3":2097,"dig5":1,"el5":354294,"highroller":19530,"semiclean":100000,"wilson":3,"sexy":29872,"safe":4324,"pyth":721371,"primitivepyth":87881,"palbase4":1996,"dig6":1,"el6":354294,"perfect":4,"octahedral":113,"harmonicdivisor":30,"palbase5":2219,"dig7":1,"lucky7":468559,"el7":354294,"reptend":29500,"powerdifference":8472,"foursq":166664,"palbase6":2061,"dig8":1,"el8":354294,"mirrorpower":65,"palbase7":2809,"dig9":1,"el9":354294,"kaprekarnumber":49,"palbase8":2456,"len2":90,"alternator":35145,"liftoff":499995,"liftoffextreme":20769,"gapone":188887,"neighbors":896109,"neighborchain":448,"duality":4617,"hetero":168561,"zipper":405,"dec":837,"slopes":7992,"waterfall":35,"turtle":2773,"scramble":4401,"halfdiv":6631,"hexalpha":8034,"digitalfossil":37,"palbase9":2090,"notrepdigitfactor":169999,"flush":35145,"balanced":51036,"echo":999,"homog":45,"snake":47139,"pair":831429,"cpair":402129,"steps":4995,"zuckerman":467,"ternbalance":24284,"grounded":399996,"groundedextreme":10452,"asc":456,"cascade":30,"con2":998,"con2c":387897,"abundant":247544,"icosahedral":73,"oddreflection":18720,"emirp":11184,"leyland":35,"hexpal":4145,"hexrep":59,"powersum4":459,"complement":999,"squareanagram":145819,"poweranagram4":4749,"tenner":2997,"dodecahedral":59,"basepal4":271,"poweranagram5":1845,"trimorphic":55,"quarter":10000,"sphenic":206964,"pentomino":304,"readablebytes":9120,"powersum5":114,"basepal5":69,"per3":222224,"mean":49401,"meanx":3,"exactmeme":26,"cubeanagram":17692,"poweranagram6":818,"semicent":10000,"sqtwice":112267,"a51":49401,"a51x":1,"powersum6":43,"s67":49401,"s67x":3,"nice":49401,"nicex":3,"weird":1765,"threeq":10000,"e86":49401,"e86x":3,"disarium":8,"nine2":10000,"purehue":594,"len3":900,"void2":35919,"century":9999,"oddone":1458,"almostpal":42930,"unearthedfossil":8,"hop2":335700,"valley":23817,"canyon":84432,"hills":136950,"dunes":285090,"evenabs":1099,"ori":3979,"orix":1,"sandwich":66420,"rough":120759,"trinity":79056,"miniscr":172077,"kind3":149886,"run3":35919,"evensp":116,"juggler":18967,"mountain":16992,"mesa":63762,"veryabundant":20176,"seq3":58287,"metronome":5847,"con3":97,"con3c":29234,"crescendo":161,"poweranagram9":303,"powersum7":25,"poweranagram7":984,"basestep5":4,"aper3":194445,"boil":7956,"amicable":82,"basestep4":1,"basepal6":6,"binaryblaze":23787,"powersum8":14,"poweranagram8":644,"e3":3999,"e":4,"abs0":3999,"abs0x":1,"basepal7":2,"basestep6":9,"pi3":3999,"pi":4,"noscope":1,"fullcircle":2777,"xbox":3999,"cal":3999,"calx":2,"blackjack":39662,"err":3979,"errx":1,"bot":3999,"botx":2,"f451":3999,"f451x":1,"basestep7":16,"kaprekarfixed":4,"semimill":1000,"powersum9":9,"carmichael":43,"euler2":114,"devil":3700,"devilx":2,"heavymetal":20,"basestep8":22,"per5":31592,"wysi":3979,"wysix":2,"jp3":3700,"jpx":1,"em":3999,"emx":2,"basestep9":28,"nine3":1000,"len4":9000,"firefly":1215,"void3":2700,"millennium":999,"almostecho":25920,"twopair":265518,"framedpair":227448,"mirrorbook":9990,"pocket":47088,"cshift":1863,"ladder":13830,"missingvowel":30101,"agent":2889,"miniecho":27000,"rhyme":53406,"bookends":9990,"sumpairs":5585,"fibchain":119,"con2two":26452,"polydiv4":41625,"quartet":344736,"powersum10":5,"poweranagram10":64,"reverseengineer":6,"ctwopair":25272,"pairedbook":8991,"kind4":11853,"run4":2700,"fibslice4":300,"fibslice":3,"digitquine":3,"dstair":120,"ladderdown":2977,"seq4":3860,"con4":8,"con4c":1900,"poweranagram13":23,"leet":300,"leetx":1,"root24":299,"root2":3,"phi4":300,"phi":3,"taxi":43,"moon":300,"moonx":1,"bb":300,"orwell":1,"y2k":300,"y2kx":1,"missinge":380,"missingboth":30,"powersum11":5,"poweranagram11":76,"e4":300,"wysi4":560,"pi4":300,"munchausen":1,"average":7492,"poweranagram12":196,"binaryinferno":1000,"powersum12":4,"mean4":299,"basestep16":47,"semiepoch":100,"avo":300,"avox":3,"tau4":300,"tau":3,"planck4":300,"planck":3,"grav4":300,"grav":3,"s6767":299,"ln24":300,"ln2":3,"nice4":299,"hell":300,"hellx":1,"jp4":280,"boob":300,"boobx":3,"powersum13":2,"revdiv":6,"konami":300,"nine4":100,"len5":90000,"void4":180,"epoch":99,"framed3":15309,"fullhouse":41715,"hop3":18810,"polydiv5":8250,"lychrelescape":3206,"cfullhouse":3321,"kind5":504,"run5":180,"fibslice5":20,"straight":220,"poweranagram14":119,"sflush":69,"root25":20,"phi5":20,"powersum14":2,"meaningfulbytes":400,"limit325":20,"limit32":2,"hexwords":269,"hexwordx":17,"poweranagram15":119,"e5":20,"pi5":20,"powersum15":2,"poweranagram16":29,"antifallacy5":20,"antifallacy":2,"funny2":60,"funny1":2,"unicodesoul":1821,"semieon":10,"royal":20,"gamma5":20,"gamma":2,"boob58":20,"tau5":20,"powersum16":2,"hexword5":7,"planck5":20,"grav5":20,"per7":2450,"ln25":20,"jp5":19,"boob85":20,"heavy":5005,"nine5":10,"len6":900000,"void5":9,"eon":9,"framed4":729,"twotriples":810,"frameddouble":6561,"threepair":9720,"digitsymphony":15250,"roller":114381,"primepermutations":150660,"poweranagram17":299,"polydiv6":1200,"primeassembly":20760,"rotdiv":8,"primeconvention":6360,"hello":9,"cthreepair":729,"ctwotriples":81,"run6":9,"primemosaic":7980,"poweranagram18":179,"seq6":9,"primelegion":1440,"primesupreme":720,"powersum17":2,"binaryrainbow":18548,"cyclic":1,"longname":6237,"poweranagram19":179,"always":2,"powersum18":2,"lightspeed":1,"heavier":210,"multilingual":600,"lightmode":7428,"jp6":1,"konamix":1,"colossal":999,"maximum":1,"heaviest":1};
+const CUTS=[3573,12620,24370,49018,89753,362422];
 // Bump when existing badge rules, scoring, or their helper functions change.
-const CALC_VERSION=9;
+const CALC_VERSION=10;
 // Bind baked cutoffs to the badge IDs and rule version used to calculate them.
-const BAKED_VERSION=9;
+const BAKED_VERSION=10;
 
 (()=>{
 const $=id=>document.getElementById(id);
@@ -697,7 +707,7 @@ try{
 }catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 // Version and full badge definition signature prevent stale calculated odds/cutoffs.
-const cacheSignature=JSON.stringify([CALC_VERSION,BADGES.map(b=>[b.id,b.fam,String(b.fn)]),PRECALC,CUTS]);
+const cacheSignature=JSON.stringify([CALC_VERSION,BADGES.map(b=>[b.id,b.fam,String(b.fn)]),SUPERSEDES,PRECALC,CUTS]);
 const validCount=v=>natural(v)&&v<=N;
 const validCuts=v=>Array.isArray(v)&&v.length===6&&v.every((c,i)=>natural(c)&&(!i||c>=v[i-1]));
 let cache=null;
@@ -827,7 +837,6 @@ function badgeDetail(b,x){
  if(id==='leyland'){const [a,b]=leylandWitness.get(n);line(a+'^'+b+' + '+b+'^'+a+' = '+n)}
  if(figurateNew.has(id))line('Figurate index: '+figurateNew.get(id).get(n));
  if(id==='subfactorial')line('!'+derangementIndex.get(n)+' = '+n);
- if(id==='selfdescribing')line(d.map((v,i)=>v+' × digit '+i).join('; '));
  if(id==='harmonicdivisor')line(n+' × '+dc[n]+' / '+sig[n]+' = '+n*dc[n]/sig[n]);
  if(id==='partitionnumber')line('p('+partitionIndex.get(n)+') = '+n);
  if(id==='zuckerman')line(n+' / ('+d.join(' × ')+') = '+n/p);
@@ -891,16 +900,16 @@ function roll(){
 const RN=['Trash','Common','Uncommon','Rare','Epic','Anomaly','Mythic'],RC=[5,0,1,2,3,4,5];
 function reveal(n){
   const x=ctx(n);$('num').textContent=n;
-  const hits=BADGES.filter(b=>b.fn(x)),{best,total:uncapped}=score(hits,ep),used={};
+  const hits=BADGES.filter(b=>b.fn(x)),{winners,suppressed,total:uncapped}=score(hits,ep);
   const total=cappedTotal(n,uncapped,digitCap);
   hits.sort((a,b)=>ep[b.id]-ep[a.id]);
-  const html=hits.map(b=>{const first=!used[b.fam]&&ep[b.id]===best[b.fam];if(first)used[b.fam]=1;const fresh=!st.found[b.id];st.found[b.id]=(st.found[b.id]||0)+1;
+  const html=hits.map(b=>{const first=winners[b.fam]===b.id;const fresh=!st.found[b.id];st.found[b.id]=(st.found[b.id]||0)+1;
     return row(b,fresh?'<span class="new">NEW</span>':'',first?'':'sup',x)}).join('');
   let rar='';if(cuts){let i=0;while(i<6&&total>cuts[i])i++;rar=` · <span style="color:${tierCol(RC[i])}">${RN[i]}</span> roll`}
   st.rolls++;st.ep+=total;save();
   const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
   $('got').innerHTML=`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
-    (hits.some(b=>used[b.fam]&&ep[b.id]!==best[b.fam])?'<p class="sub" style="text-align:center">Dimmed badges are covered by a higher badge in the same series.</p>':'');
+    (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered by a higher badge in the same series or explicitly superseded by another earned badge.</p>':'');
   render();busy=false;$('go').disabled=false;
 }
 $('go').onclick=roll;

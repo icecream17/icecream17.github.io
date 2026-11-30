@@ -2,14 +2,12 @@
 
 Live backlog only. Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
 
-## Next step — finish priority 1 refactor and contrast
-- Almost Palindrome/Echo: make matching portion subdued relative to mismatch; verify contrast in both themes.
-- Explicit color choices rather than inference from predicate evidence; structured representation rows; shared predicate/witness functions where duplicated; overlapping groups via separate rows or outlines. Preserve existing output and neutral failure behavior. No wholesale redesign.
-- Browser and semantic witness validation: inspect representative rolls, especially long representations and repeated blocks. Automated index/HTML checks are not visual tests.
-- General color convention: use the fewest colors that convey the property. Repeated blocks alternate two colors regardless of block length; mirrored halves use two colors rather than one per pair. Distinct-value colors only where the values themselves matter; heterogeneous digits can remain uniform. Apply this convention to future diagrams and linked equations, avoiding rainbow palettes for long sequences.
-- Stop for a decision on priority 2 after the remaining refactor and contrast work.
+## Next step — visual acceptance, then priority 2
+Use the non-recording Test a number feature at the bottom of the game. Check both themes: 123421 (Almost Palindrome), 123124 (Almost Echo), 123123 (Double Staircase), 2860 (Binary Echo), 909599 (Light Mode), 50000 (Dark Mode), 114415 (Hex Words), 16705 (Meaningful Bytes), 49824 (Unicode Soul), 190 (Roman Mirror), 4095 (Binary Inferno), 703710 (Multilingual), 260 (Ternary Balance), 0 and 999999 (endpoints). Check contrast, correct groups, wrapping, cutoff marker, and unchanged progress. Automated checks are not browser validation.
 
 ## Priority 2 — pending scoring decisions
+Recommended next batch, pending approval: repunit→pal, repunit→strobo; firefly→duality, oddone→duality, zipper→duality; miniecho→hop2; multilingual→hexalpha; sphenic→sqfree; zuckerman→digdiv; weird→abundant. These are structural implications, but some reward independent properties; keep the rest pending. Verify each edge against predicates and score impact before activation.
+
 No new rules approved in this section. Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
 
 - `el7` → `lucky7`

@@ -23,11 +23,13 @@ Living backlog for future chats. Game: rngdle-extended.html. Read current source
 - Exact culture suggestions and remaining digit math/patterns Discord sections deferred by user.
 
 ## Other ideas
+- Improve badge organization and visualization: show directed EP supersession relationships alongside series, distinguish suppressed badges from ordinary series losers, and make overlapping mathematical progressions easy to navigate. Consider a graph or expandable relationship view.
 - Juggling variants (three balls, six or more balls), permutation order/involution/full cycle, binary polyomino holes/blocks/crosses, Kaprekar orbit lengths, digit-set identity with square, self numbers in multiple bases.
 - Balance: consider excluding exponent zero from fixed-base powers, trivial 0/1 perfect powers, and equal bases from Sum of Powers; these dominate top EP. Evaluate counts and rankings before changing. Distinct bases may create singleton badges; consider implications.
 - Coverage analysis: target low-overlap badges with 300–3000 qualifying rolls; mythics welcome, particularly non-exact properties.
 - Improve evidence: actual juggling arc diagram, figurate geometry, richer byte display. Browser-test rendering.
 
 ## Recently implemented
+- Explicit EP supersession: perfect powers suppress proper divisor exponents instead of sharing one family; Hex Repdigit suppresses Base-N Repdigit and Base-N Palindrome. Grouped power-of-two and power-of-three restricted base digits; retained existing mirror series. Removed duplicate Self-Describing Number (Digit Quine retained). Historical implication snapshot intentionally unchanged.
 - Meaningful Bytes: 72 ordinary words in three casings plus 184 exact-case additions (400 distinct two-letter ASCII combinations); same scoring family as Readable Bytes, 250,000 EP, highlighted hex and decoded ASCII evidence. Exact counts and score cutoffs regenerated.
 Juggler, Pentomino, Kaprekar Fixed Point; two contiguous triples, 360 family, two-digit consecutive numbers, prime sum, star number; amicable, trimorphic, Kaprekar number, distinct-base Leyland, dodecahedral/octahedral/icosahedral, subfactorial, self-describing, harmonic divisor, partition, Zuckerman; 32-bit limit, anti-fallacy, Fibonacci, gamma, gravitational, ln(2), Planck slices.

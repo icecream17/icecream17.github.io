@@ -1,18 +1,15 @@
 # Pending evidence and scoring suggestions
-
 Live backlog only. Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
-
 ## Next step — targeted visual regression and remaining scoring decisions
-Test 123421 and 123124 for weaker matching backgrounds/borders; 1260 and 108135 for linked fang colors; 0 and 1 for Idempotent and collapsed power/Automorphic badges; 999999 for Heaviest covering Maximum; 656598 for independent cards and collapsed Rhyme. Expand covered groups and check that each earned badge appears once. Repunit→Palindrome/Strobogrammatic rejected; Rhyme→Two Pair and Repunit→Homogeneous are conditional overlaps. Exact-number references should only suppress matching reference badges or explicitly approved balance exceptions.
+Test 1260 and 108135 for fang whitespace; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,389,955 EP (100 rolls). Homogeneous→Even Spacing is conditional. Check both themes.
 
 ## Priority 2 — pending scoring decisions
-Recommended next review: Bookends→Rhyme, Full House→Two Pair/Three of a Kind, Contiguous Full House→Contiguous Two Pair/Run of 3, Dodecahedral→Tetrahedral, Unearthed Fossil→Square. Verify before activation. No new rules approved in this section. Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
-- `el7` → `lucky7`
+Recommended next review: Two Triples→Full House; Two Contiguous Triples→Contiguous Full House; Paired Bookends→Two Pair/Consecutive Pair; Mirror Bookends→Pair; Gap One→Neighbors; Taxicab→Sum of Cubes; Prime Power→Powerful Number; Echo→Balanced. No new rules approved in this section. Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
 - `repunit` → `repdigitunlimited`
 - `echo` → `balanced`
 - `gapone` → `neighbors`
 - `neighborchain` → `alternator`, `turtle`
-- `homog` → `pair`, `cpair`, `pal`, `steps`, `slopes`, `turtle`
+- `homog` → `pair`, `cpair`, `steps`, `slopes`, `turtle`
 - `firefly` → `pair`, `kind3`
 - `snake` → `pair`
 - `kind4` → `cpair`
@@ -23,9 +20,7 @@ Recommended next review: Bookends→Rhyme, Full House→Two Pair/Three of a Kind
 - `run4` → `hop2`, `miniecho`, `rhyme`, `pocket`
 - `run5` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
 - `run6` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
-- `fullhouse` → `pair`, `twopair`, `kind3`
-- `cfullhouse` → `pair`, `cpair`, `twopair`, `ctwopair`, `kind3`, `run3`, `hop2`
-- `bookends` → `rhyme`
+- `cfullhouse` → `hop2`
 - `mirrorbook` → `pair`
 - `pairedbook` → `pair`, `cpair`, `twopair`
 - `asc` → `grounded`, `groundedextreme`, `hetero`
@@ -65,16 +60,12 @@ Recommended next review: Bookends→Rhyme, Full House→Two Pair/Three of a Kind
 - `sqtwice` → `pyth`
 - `ctwotriples` → `kind3`, `run3`, `fullhouse`, `cfullhouse`, `hop2`
 - `con2two` → `neighbors`
-- `dodecahedral` → `tetra`
-- `unearthedfossil` → `pow2`
 - `powersum6` → `cubesum`
 - `powersum9` → `cubesum`
 - `powersum12` → `cubesum`
 - `powersum15` → `cubesum`
 - `powersum18` → `cubesum`
-
 Additional family restructuring proposals (not approved): Power Anagrams, Sum of Powers, Mirror Powers, power-of-two base digits, repeated digits, pairs, base mirrors; use directed exponent divisibility or actual implications where appropriate. Test balance separately. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
-
 ## Priority 3 — optional design improvements
 Only the incremental improvements beyond existing text/graphics are listed; do not recreate current evidence.
 - Sequence graphs: Ascension/Decay rising/falling; Steps/Slopes horizontal segments; Mountain/Valley two slope colors and turning point; Mesa/Canyon entire plateau; Hills/Dunes/Rollercoaster alternating slopes.

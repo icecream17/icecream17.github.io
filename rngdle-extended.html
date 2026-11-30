@@ -744,7 +744,7 @@ const oddsTxt=id=>{if(!counts[id])return'';const r=N/counts[id];return'1 in '+fm
 
 function badgeEvidence(b,x){
  const {s,d,L,cnt,run}=x,g=[];
- if(b.fn.evidence)return b.fn.evidence(x);
+ if(b.fn.evidence){const groups=b.fn.evidence(x);if(!groups.some(a=>a.length))console.warn('Missing badge witness',b.id,x.n);return groups}
  if(b.id==='unearthedfossil'){const t=String(Math.sqrt(x.n)),g=[];for(let i=0;i+t.length<x.L;i++)if(x.s.startsWith(t,i))g.push(Array.from({length:t.length},(_,j)=>i+j));return g}
  if(/^polydiv[456]$/.test(b.id))return [Array.from({length:+b.id.slice(-1)},(_,i)=>i)];
  const add=(i,k=1)=>g.push(Array.from({length:k},(_,j)=>i+j));
@@ -765,14 +765,16 @@ function badgeEvidence(b,x){
  for(const v of vals.slice(0,id==='threepair'?3:id==='twopair'||id==='twotriples'?2:1))pick(z=>z===v);
  if(id==='fullhouse')pick(v=>v!==vals[0]&&cnt[v]>=2);
  }
- else if(/^(cpair|run[3-6]|framedpair|framed[34])$/.test(id)){const k=id.includes('pair')?2:+id.slice(-1),fr=id.startsWith('framed');const rr=run.find(([n,i])=>fr?n===k&&i>0&&i+k<L:n>=k);if(rr){add(rr[1],rr[0]);if(fr)g.push([rr[1]-1,rr[1]+rr[0]])}}
- else if(['ctwopair','cthreepair','frameddouble','cfullhouse'].includes(id)){const k=id==='cthreepair'?3:2;for(let i=0;i+k<=run.length;i++){const rr=run.slice(i,i+k);if(id==='frameddouble'?rr.every(r=>r[0]===2)&&rr[0][1]>0&&rr[1][1]+2<L:id==='cfullhouse'?rr.every(r=>r[0]>=2)&&rr.some(r=>r[0]>=3):rr.every(r=>r[0]>=2)){for(const [n,p] of rr)add(p,n);break}}}
+ else if(/^(cpair|run[3-6]|framedpair|framed[34])$/.test(id)){const k=id.includes('pair')?2:+id.slice(-1),fr=id.startsWith('framed');const rr=run.filter(([n,i])=>fr?n===k&&i>0&&i+k<L:n>=k).sort((a,b)=>b[0]-a[0])[0];if(rr){add(rr[1],rr[0]);if(fr)g.push([rr[1]-1,rr[1]+rr[0]])}}
+ else if(['ctwopair','cthreepair','frameddouble','cfullhouse'].includes(id)){const k=id==='cthreepair'?3:2;for(let i=0;i+k<=run.length;i++){const rr=run.slice(i,i+k);if(id==='frameddouble'?rr.every(r=>r[0]===2)&&rr[0][1]>0&&rr[1][1]+2<L:id==='cfullhouse'?rr.every(r=>r[0]>=2)&&rr.some(r=>r[0]>=3):rr.every(r=>r[0]>=2)){for(const [n,p] of rr){const prior=g.find(a=>d[a[0]]===d[p]);if(prior)prior.push(...Array.from({length:n},(_,j)=>p+j));else add(p,n)}if(id==='frameddouble')g.push([rr[0][1]-1,rr[1][1]+2]);break}}}
  else if(['hop2','hop3'].includes(id)){const k=id==='hop2'?2:3;for(let i=0;i+2*(k-1)<L;i++)if(Array.from({length:k},(_,j)=>d[i+2*j]).every(v=>v===d[i])){g.push(Array.from({length:k},(_,j)=>i+2*j));break}}
  else if(['miniscr','pocket','miniecho','rhyme','seq3','seq4','straight','seq6'].includes(id)){
- if(id==='rhyme'){outer:for(let k=3;k>=2;k--)for(let i=0;i+2*k<=L;i++){const j=s.indexOf(s.slice(i,i+k),i+k);if(j>=0){add(i,k);add(j,k);break outer}}}
- else {const min={miniscr:3,pocket:4,miniecho:4,seq3:3,seq4:4,straight:5,seq6:6}[id];outer:for(let k=Math.min(L,id==='miniscr'||id==='pocket'?5:id==='miniecho'?4:L);k>=min;k--)for(let i=0;i+k<=L;i++){const t=s.slice(i,i+k),a=d.slice(i,i+k);if(id==='miniscr'?scr(d,i,k):id==='pocket'?t===[...t].reverse().join(''):id==='miniecho'?t.slice(0,2)===t.slice(2):adj(a,(u,v)=>v-u===a[1]-a[0])&&Math.abs(a[1]-a[0])===1){add(i,k);break outer}}}
+ if(id==='rhyme'){outer:for(let k=3;k>=2;k--)for(let i=0;i+2*k<=L;i++){const j=s.indexOf(s.slice(i,i+k),i+k);if(j>=0){for(let p=0;p<k;p++)g.push([i+p,j+p]);break outer}}}
+ else {const min={miniscr:3,pocket:4,miniecho:4,seq3:3,seq4:4,straight:5,seq6:6}[id];outer:for(let k=Math.min(L,id==='miniscr'||id==='pocket'?5:id==='miniecho'?4:L);k>=min;k--)for(let i=0;i+k<=L;i++){const t=s.slice(i,i+k),a=d.slice(i,i+k);if(id==='miniscr'?scr(d,i,k):id==='pocket'?t===[...t].reverse().join(''):id==='miniecho'?t.slice(0,2)===t.slice(2):adj(a,(u,v)=>v-u===a[1]-a[0])&&Math.abs(a[1]-a[0])===1){if(id==='miniecho')g.push([i,i+2],[i+1,i+3]);else if(id==='pocket')for(let p=0;p<Math.ceil(k/2);p++)g.push([i+p,i+k-1-p]);else add(i,k);break outer}}}
  }
- else if(['bookends','mirrorbook','pairedbook'].includes(id)){add(0,2);add(L-2,2)}
+ else if(id==='bookends'){g.push([0,L-2],[1,L-1])}
+ else if(id==='mirrorbook'){g.push([0,L-1],[1,L-2])}
+ else if(id==='pairedbook'){add(0,2);add(L-2,2)}
  else if(id==='firefly'||id==='duality'){for(const v of new Set(d))pick(z=>z===v)}
  else if(id==='alternator'){pick(v=>v%2===0);pick(v=>v%2===1)}
  else if(id==='oddone'){pick(v=>cnt[v]>1);pick(v=>cnt[v]===1)}
@@ -867,6 +869,7 @@ function badgeDetail(b,x){
 
 function evidenceHTML(b,x){
  const groups=badgeEvidence(b,x), colors=['var(--col)','#e07819','#a855f7','#0891b2','#db2777','#16a34a'];
+ // Explicit substring witnesses use a single color for all occurrences.
  const multi=groups.length>1&&!b.fn.evidence;
  const chips=(s,gs,m)=>[...s].map((v,i)=>{const k=gs.findIndex(g=>g.includes(i));return '<span class="evdigit'+(k>=0?' active':'')+'"'+(k>=0?' style="--ev:'+colors[m?k%colors.length:0]+'"':'')+'>'+esc(v)+'</span>'}).join('');
  let extra='';

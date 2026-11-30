@@ -33,7 +33,15 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .foot{margin-top:24px;color:var(--mut);font-size:13px}
 .foot a{color:var(--acc)}
 #pre{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,monospace;word-break:break-all;max-height:140px;overflow:auto}
-.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev);background:color-mix(in srgb,var(--ev) 23%,var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}.evswatch{display:inline-block;width:32px;height:32px;border:1px solid var(--mut);border-radius:5px;box-shadow:0 0 0 2px var(--card)}</style></head><body><main>
+.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev);background:color-mix(in srgb,var(--ev) 23%,var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}.evswatch{display:inline-block;width:32px;height:32px;border:1px solid var(--mut);border-radius:5px;box-shadow:0 0 0 2px var(--card)}
+.lightness-evidence{margin:8px 4px 4px;max-width:360px;font-size:12px}
+.lightness-caption{margin-bottom:10px}
+.lightness-track{position:relative;height:16px;border-radius:4px;background:linear-gradient(to right,#000,#fff);border:1px solid #888}
+.lightness-zone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,transparent 0 4px,#36b87888 4px 6px);box-shadow:inset 0 0 0 1px #36b878}
+.lightness-cut{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #36b878;transform:translateX(-50%)}
+.lightness-current{position:absolute;top:50%;width:10px;height:22px;border:2px solid #fff;background:#357bd6;box-shadow:0 0 0 1px #172b4d;border-radius:3px;transform:translate(-50%,-50%)}
+.lightness-labels{display:flex;justify-content:space-between;margin-top:6px;opacity:.8}
+</style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
 <div class="stats">
@@ -882,6 +890,10 @@ function evidenceHTML(b,x){
  }
  if(/^base01_\d+$/.test(b.id)){const k=+b.id.slice(7),t=x.n.toString(k);extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])),true)+'</div>'}
  if(colorBadgeIds.includes(b.id)){const h=badgeHexColor(x.n),t=x.s.padStart(6,'0');extra+='<div class="evline"><span class="evlabel">RGB pairs</span>'+chips(t,[[0,1],[2,3],[4,5]],true)+'</div><div class="evline"><span class="evswatch" style="background:#'+h+'"></span><span class="evlabel">#'+h.toUpperCase()+'</span></div>'}
+ if(b.id==='lightmode'||b.id==='darkmode'){
+  const rgb=badgeRGB(x.n),l=(Math.min(...rgb)+Math.max(...rgb))/5.1,dark=b.id==='darkmode',cut=dark?16:88;
+  extra+='<div class="lightness-evidence" role="img" aria-label="HSL lightness '+l.toFixed(2)+' percent; qualifying cutoff '+cut+' percent"><div class="lightness-caption">HSL lightness <strong>'+l.toFixed(2)+'%</strong> · cutoff '+(dark?'≤ ':'≥ ')+cut+'%</div><div class="lightness-track"><div class="lightness-zone" style="left:'+(dark?0:cut)+'%;width:'+(dark?cut:100-cut)+'%"></div><div class="lightness-cut" style="left:'+cut+'%"></div><div class="lightness-current" style="left:'+l+'%"></div></div><div class="lightness-labels"><span>0%</span><span>100%</span></div></div>';
+ }
  if(/^basestep\d+$/.test(b.id)){const k=+b.id.slice(8),t=x.n.toString(k);extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,[[...t].map((_,i)=>i)],false)+'</div>'}
  if(b.id==='digitalfossil'){const t=String(x.n*x.n),g=[];for(let i=0;i+x.L<t.length;i++)if(t.startsWith(x.s,i))g.push(Array.from({length:x.L},(_,j)=>i+j));extra+='<div class="evline"><span class="evlabel">Square</span>'+chips(t,g,false)+'</div>'}
  if(b.id==='pentomino'){const t=x.n.toString(2),g=[[...t].flatMap((v,i)=>v==='1'?[i]:[])],c=pentominoCells(x.n);extra+='<div class="evline"><span class="evlabel">Binary</span>'+chips(t,g,false)+'</div><svg role="img" aria-label="Pentomino grid" viewBox="0 0 144 144" width="120" height="120">'+polyCells.map(([a,b],i)=>'<rect x="'+(a*24+1)+'" y="'+(b*24+1)+'" width="22" height="22" rx="2" fill="'+((x.n>>i)&1?'var(--col)':'currentColor')+'" opacity="'+((x.n>>i)&1?1:.12)+'"/>').join('')+'</svg>'}

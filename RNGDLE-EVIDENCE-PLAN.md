@@ -1,13 +1,10 @@
 # Pending evidence and scoring suggestions
-Live backlog only. Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
+Live backlog, plus explicitly labeled rejected/deferred ideas. Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
 ## Next step — targeted visual regression and remaining scoring decisions
 Test 1260 and 108135 for fang whitespace; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,389,955 EP (100 rolls). Homogeneous→Even Spacing is conditional. Check both themes.
-
 ## Priority 2 — pending scoring decisions
-Recommended next review: Two Triples→Full House; Two Contiguous Triples→Contiguous Full House; Paired Bookends→Two Pair/Consecutive Pair; Mirror Bookends→Pair; Gap One→Neighbors; Taxicab→Sum of Cubes; Prime Power→Powerful Number; Echo→Balanced. No new rules approved in this section. Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
+Current family coverage and explicit transitive closure have been removed from the historical proposed-edge list below. Some historical suggestions are questionable; review before applying. Prefer direct same-witness implications; retain independent properties and exact-number exceptions. Recalculate all scores if rules change.
 - `repunit` → `repdigitunlimited`
-- `echo` → `balanced`
-- `gapone` → `neighbors`
 - `neighborchain` → `alternator`, `turtle`
 - `homog` → `pair`, `cpair`, `steps`, `slopes`, `turtle`
 - `firefly` → `pair`, `kind3`
@@ -21,8 +18,6 @@ Recommended next review: Two Triples→Full House; Two Contiguous Triples→Cont
 - `run5` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
 - `run6` → `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
 - `cfullhouse` → `hop2`
-- `mirrorbook` → `pair`
-- `pairedbook` → `pair`, `cpair`, `twopair`
 - `asc` → `grounded`, `groundedextreme`, `hetero`
 - `dec` → `liftoff`, `liftoffextreme`, `hetero`
 - `seq3` → `neighbors`, `miniscr`
@@ -40,6 +35,21 @@ Recommended next review: Two Triples→Full House; Two Contiguous Triples→Cont
 - `con3c` → `neighbors`
 - `con4` → `neighbors`, `metronome`
 - `con4c` → `neighbors`
+- `base2` → `fibbin`, `hexnums`
+- `terminating` → `humble`
+- `perfect` → `harmonicdivisor`
+- `hcn` → `practical`
+- `super` → `hcn`, `practical`
+- `sqtwice` → `pyth`
+- `con2two` → `neighbors`
+- `powersum6` → `cubesum`
+- `powersum9` → `cubesum`
+- `powersum12` → `cubesum`
+- `powersum15` → `cubesum`
+- `powersum18` → `cubesum`
+Additional family restructuring proposals (not approved): Power Anagrams, Sum of Powers, Mirror Powers, power-of-two base digits, repeated digits, pairs, base mirrors; use directed exponent divisibility or actual implications where appropriate. Test balance separately. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
+## Rejected for now — may be reconsidered
+Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Void (4) and Quadruple Nine → Contiguous Quads. User considers familiar 000/999 patterns particularly exciting and prefers their independent rewards. Related zero/nine proposals below are deferred on the same rationale, not individually rejected:
 - `void2` → `pair`, `cpair`
 - `void3` → `pair`, `cpair`, `kind3`, `run3`, `hop2`
 - `void4` → `pair`, `cpair`, `kind3`, `kind4`, `run3`, `run4`, `hop2`, `miniecho`, `rhyme`, `pocket`
@@ -49,23 +59,7 @@ Recommended next review: Two Triples→Full House; Two Contiguous Triples→Cont
 - `nine3` → `pair`, `cpair`, `kind3`, `run3`, `hop2`
 - `nine4` → `pair`, `cpair`, `kind3`, `kind4`, `run3`, `run4`, `hop2`, `miniecho`, `rhyme`, `pocket`
 - `nine5` → `pair`, `cpair`, `kind3`, `kind4`, `kind5`, `run3`, `run4`, `run5`, `hop2`, `hop3`, `miniecho`, `rhyme`, `pocket`
-- `base2` → `fibbin`, `hexnums`
-- `taxi` → `cubesum`
-- `terminating` → `humble`
-- `ppower` → `powerful`
-- `perfect` → `harmonicdivisor`
-- `twotriples` → `pair`, `twopair`, `kind3`, `fullhouse`
-- `hcn` → `practical`
-- `super` → `hcn`, `practical`
-- `sqtwice` → `pyth`
-- `ctwotriples` → `kind3`, `run3`, `fullhouse`, `cfullhouse`, `hop2`
-- `con2two` → `neighbors`
-- `powersum6` → `cubesum`
-- `powersum9` → `cubesum`
-- `powersum12` → `cubesum`
-- `powersum15` → `cubesum`
-- `powersum18` → `cubesum`
-Additional family restructuring proposals (not approved): Power Anagrams, Sum of Powers, Mirror Powers, power-of-two base digits, repeated digits, pairs, base mirrors; use directed exponent divisibility or actual implications where appropriate. Test balance separately. Lower confidence: highly composite/practical, superabundant/highly composite, twice squared/Pythagorean, cross-representation implications. Keep independent by default.
+
 ## Priority 3 — optional design improvements
 Only the incremental improvements beyond existing text/graphics are listed; do not recreate current evidence.
 - Sequence graphs: Ascension/Decay rising/falling; Steps/Slopes horizontal segments; Mountain/Valley two slope colors and turning point; Mesa/Canyon entire plateau; Hills/Dunes/Rollercoaster alternating slopes.

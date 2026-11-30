@@ -41,6 +41,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .lightness-cut{position:absolute;top:-5px;bottom:-5px;border-left:2px dashed #36b878;transform:translateX(-50%)}
 .lightness-current{position:absolute;top:50%;width:10px;height:22px;border:2px solid #fff;background:#357bd6;box-shadow:0 0 0 1px #172b4d;border-radius:3px;transform:translate(-50%,-50%)}
 .lightness-labels{display:flex;justify-content:space-between;margin-top:6px;opacity:.8}
+#testForm{display:flex;gap:8px;align-items:center}#testNumber{min-width:0;width:180px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}#testForm button{padding:8px 16px}#testResults .sup{opacity:1}#testResults .sup .t,#testResults .sup .ep{opacity:.55}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
@@ -52,6 +53,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 <div class="got" id="got"></div>
 <h2>Collection <span class="tabs"><button data-f="all" class="on">All</button><button data-f="got">Found</button><button data-f="miss">Missing</button></span></h2>
 <div class="got" id="coll"></div>
+<section id="testSection"><h2>Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
 <div class="foot"><button class="mini" id="reset">Reset progress</button>
 <p id="status"></p><div id="pre"></div>
 <p>Made by AI · <a href="https://www.rngdle.com/" target="_blank" rel="noopener">Original RNGdle</a></p></div>
@@ -927,21 +929,23 @@ function roll(){
   const iv=setInterval(()=>{$('num').textContent=Math.floor(Math.random()*N);if(++t>=12){clearInterval(iv);reveal(n)}},45);
 }
 const RN=['Trash','Common','Uncommon','Rare','Epic','Anomaly','Mythic'],RC=[5,0,1,2,3,4,5];
-function reveal(n){
-  const x=ctx(n);$('num').textContent=n;
+function rollPreview(n,record=false){
+  const x=ctx(n);
   const hits=BADGES.filter(b=>b.fn(x)),{winners,suppressed,total:uncapped}=score(hits,ep);
   const total=cappedTotal(n,uncapped,digitCap);
   hits.sort((a,b)=>ep[b.id]-ep[a.id]);
-  const html=hits.map(b=>{const first=winners[b.fam]===b.id;const fresh=!st.found[b.id];st.found[b.id]=(st.found[b.id]||0)+1;
+  const html=hits.map(b=>{const first=winners[b.fam]===b.id;const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;
     return row(b,fresh?'<span class="new">NEW</span>':'',first?'':'sup',x)}).join('');
   let rar='';if(cuts){let i=0;while(i<6&&total>cuts[i])i++;rar=` · <span style="color:${tierCol(RC[i])}">${RN[i]}</span> roll`}
-  st.rolls++;st.ep+=total;save();
   const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
-  $('got').innerHTML=`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
-    (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered by a higher badge in the same series or explicitly superseded by another earned badge.</p>':'');
+  return {total,html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
+    (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered by a higher badge in the same series or explicitly superseded by another earned badge.</p>':'')};
+}
+function reveal(n){$('num').textContent=n;const result=rollPreview(n,true);st.rolls++;st.ep+=result.total;save();$('got').innerHTML=result.html;
   render();busy=false;$('go').disabled=false;
 }
 $('go').onclick=roll;
+$('testForm').onsubmit=e=>{e.preventDefault();const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';$('testResults').innerHTML=rollPreview(n).html};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
 $('reset').onclick=()=>{if(confirm('Reset all progress?')){st={rolls:0,ep:0,found:{}};save();$('got').innerHTML='';$('num').textContent='–';render()}};
 // Fill in anything missing from PRECALC / CUTS (one-time, cached).

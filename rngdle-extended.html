@@ -657,9 +657,15 @@ function tally(list,counts,from,to){for(let n=from;n<to;n++){const x=ctx(n);for(
 // Rules are curated, not inferred from incidental finite-range implications.
 const SUPERSEDES={hexrep:['baserep','basepal3']};
 for(let e=2;e<=19;e++){const targets=[];for(let k=2;k<e;k++)if(e%k===0)targets.push('pow'+k);if(targets.length)SUPERSEDES['pow'+e]=targets}
+function supersessionClosure(rules){
+ const result={},visiting=new Set();
+ function visit(id){if(visiting.has(id))throw Error('Supersession cycle: '+id);if(result[id])return result[id];visiting.add(id);const targets=new Set();for(const t of rules[id]||[]){targets.add(t);for(const u of visit(t))targets.add(u)}visiting.delete(id);return result[id]=[...targets]}
+ for(const id of Object.keys(rules))visit(id);return result;
+}
+const SUPERSEDES_CLOSURE=supersessionClosure(SUPERSEDES);
 function score(hits,ep){
   const suppressed=new Set();
-  for(const b of hits)for(const id of SUPERSEDES[b.id]||[])suppressed.add(id);
+  for(const b of hits)for(const id of SUPERSEDES_CLOSURE[b.id]||[])suppressed.add(id);
   const best={},winners={};
   for(const b of hits){if(suppressed.has(b.id))continue;const e=ep[b.id]||0;if(e>(best[b.fam]||0)){best[b.fam]=e;winners[b.fam]=b.id}}
   let total=0;for(const k in best)total+=best[k];
@@ -759,7 +765,7 @@ function badgeEvidence(b,x){
  for(const v of vals.slice(0,id==='threepair'?3:id==='twopair'||id==='twotriples'?2:1))pick(z=>z===v);
  if(id==='fullhouse')pick(v=>v!==vals[0]&&cnt[v]>=2);
  }
- else if(/^(cpair|run[3-6]|framedpair|framed[34])$/.test(id)){const k=id.includes('pair')?2:+id.slice(-1),fr=id.startsWith('framed');const rr=run.find(([n,i])=>fr?n===k&&i>0&&i+k<L:n>=k);if(rr)add(rr[1],rr[0])}
+ else if(/^(cpair|run[3-6]|framedpair|framed[34])$/.test(id)){const k=id.includes('pair')?2:+id.slice(-1),fr=id.startsWith('framed');const rr=run.find(([n,i])=>fr?n===k&&i>0&&i+k<L:n>=k);if(rr){add(rr[1],rr[0]);if(fr)g.push([rr[1]-1,rr[1]+rr[0]])}}
  else if(['ctwopair','cthreepair','frameddouble','cfullhouse'].includes(id)){const k=id==='cthreepair'?3:2;for(let i=0;i+k<=run.length;i++){const rr=run.slice(i,i+k);if(id==='frameddouble'?rr.every(r=>r[0]===2)&&rr[0][1]>0&&rr[1][1]+2<L:id==='cfullhouse'?rr.every(r=>r[0]>=2)&&rr.some(r=>r[0]>=3):rr.every(r=>r[0]>=2)){for(const [n,p] of rr)add(p,n);break}}}
  else if(['hop2','hop3'].includes(id)){const k=id==='hop2'?2:3;for(let i=0;i+2*(k-1)<L;i++)if(Array.from({length:k},(_,j)=>d[i+2*j]).every(v=>v===d[i])){g.push(Array.from({length:k},(_,j)=>i+2*j));break}}
  else if(['miniscr','pocket','miniecho','rhyme','seq3','seq4','straight','seq6'].includes(id)){
@@ -768,8 +774,9 @@ function badgeEvidence(b,x){
  }
  else if(['bookends','mirrorbook','pairedbook'].includes(id)){add(0,2);add(L-2,2)}
  else if(id==='firefly'||id==='duality'){for(const v of new Set(d))pick(z=>z===v)}
- else if(id==='oddone')pick(v=>cnt[v]===1);
- else if(['almostpal','almostecho'].includes(id)){const h=L>>1;for(let i=0;i<h;i++){const j=id==='almostpal'?L-1-i:i+h;if(d[i]!==d[j])g.push([i,j])}}
+ else if(id==='alternator'){pick(v=>v%2===0);pick(v=>v%2===1)}
+ else if(id==='oddone'){pick(v=>cnt[v]>1);pick(v=>cnt[v]===1)}
+ else if(['almostpal','almostecho'].includes(id)){const h=L>>1,bad=[];for(let i=0;i<h;i++){const j=id==='almostpal'?L-1-i:i+h;if(d[i]!==d[j])bad.push(i,j)}if(bad.length)g.push(d.map((_,i)=>i).filter(i=>!bad.includes(i)),bad)}
  else if(['crescendo','metronome','ladder','ladderdown','fibchain','primemosaic'].includes(id)){
  const t=id==='primemosaic'?[+s.slice(0,2),+s.slice(2,4),+s.slice(4)]:SP(x).find(t=>{if(t.length<3)return false;const a=t[1]-t[0],c=t[2]-2*t[1]+t[0];return id==='crescendo'?t[0]>0&&t[1]%t[0]===0&&t[1]/t[0]>=2&&t.every((v,i)=>!i||v===t[i-1]*(t[1]/t[0])):id==='metronome'?a!==0&&t.every((v,i)=>!i||v-t[i-1]===a):id==='fibchain'?t.length>=4&&t.every((v,i)=>i<2||v===t[i-1]+t[i-2]):t.length>=4&&Math.sign(c)===(id==='ladder'?1:-1)&&t.every((v,i)=>i<2||v-2*t[i-1]+t[i-2]===c)});
  if(t){let p=0;for(const v of t){add(p,String(v).length);p+=String(v).length}}
@@ -778,12 +785,15 @@ function badgeEvidence(b,x){
  else if(['mountain','valley','mesa','canyon'].includes(id)){const i=d.indexOf(['mountain','mesa'].includes(id)?Math.max(...d):Math.min(...d));add(0,i+1);if(i+1<L)add(i+1,L-i-1)}
  else if(['sumpairs','complement','pal'].includes(id)){for(let i=0;i<Math.ceil(L/2);i++)g.push([...new Set([i,L-1-i])])}
  else if(id==='zipper'){pick((v,i)=>i%2===0);pick((v,i)=>i%2===1)}
- else if(['balanced','echo','dstair','halfdiv','cshift'].includes(id)){add(0,L/2);add(L/2,L/2)}
+ else if(id==='echo'){for(let i=0;i<L/2;i++)g.push([i,i+L/2])}
+ else if(['balanced','dstair','halfdiv','cshift'].includes(id)){add(0,L/2);add(L/2,L/2)}
  else if(id==='doubleidentity'){match(String(x.sum));match(String(d.reduce((a,b)=>a*b,1)))}
  else if(id==='funny2'){match('69');match('420')}
  else if(/^Ends in /.test(b.desc)){const t=b.desc.match(/^Ends in (\d+)/)?.[1];if(t)add(L-t.length,t.length)}
  else if(/^Contains \d/.test(b.desc)){const ts=b.desc.match(/^Contains (\d+(?:(?:, | or )\d+)*)/)?.[1]?.match(/\d+/g)||[];for(const t of ts)if(match(t))break}
- return g.some(a=>a.length)?g:[d.map((_,i)=>i)];
+ else return [d.map((_,i)=>i)];
+ if(!g.some(a=>a.length))console.warn('Missing badge witness',b.id,x.n);
+ return g;
 }
 
 function badgeDetail(b,x){
@@ -857,17 +867,17 @@ function badgeDetail(b,x){
 
 function evidenceHTML(b,x){
  const groups=badgeEvidence(b,x), colors=['var(--col)','#e07819','#a855f7','#0891b2','#db2777','#16a34a'];
- const multi=['ctwotriples','con2two','firefly','duality','crescendo','metronome','ladder','ladderdown','fibchain','primemosaic','balanced','echo','dstair','halfdiv','cshift','doubleidentity','funny2','rhyme','twopair','threepair','fullhouse','twotriples','ctwopair','cthreepair','frameddouble','cfullhouse','mountain','valley','mesa','canyon','sumpairs','complement','pal','zipper'].includes(b.id)||/^con\d+c?$/.test(b.id);
+ const multi=groups.length>1&&!b.fn.evidence;
  const chips=(s,gs,m)=>[...s].map((v,i)=>{const k=gs.findIndex(g=>g.includes(i));return '<span class="evdigit'+(k>=0?' active':'')+'"'+(k>=0?' style="--ev:'+colors[m?k%colors.length:0]+'"':'')+'>'+esc(v)+'</span>'}).join('');
  let extra='';
  if(b.id==='meaningfulbytes'){const h=x.n.toString(16).padStart(4,'0'),t=String.fromCharCode(x.n>>>8,x.n&255);extra='<div class="evline"><span class="evlabel">Hex bytes</span>'+chips(h,[[0,1],[2,3]],true)+'</div><div class="evline"><span class="evlabel">ASCII</span>'+chips(t,[[0],[1]],true)+'</div>'}
- if(['binaryblaze','binaryinferno','binaryrainbow','binpal','fibbin'].includes(b.id)){const t=x.n.toString(2),g=[];if(b.id==='binaryblaze'||b.id==='binaryinferno'){const k=b.id==='binaryblaze'?8:12;for(let i=0;i+k<=t.length;i++)if(t.slice(i,i+k)==='1'.repeat(k))g.push(Array.from({length:k},(_,j)=>i+j))}else g.push([...t].map((_,i)=>i));extra='<div class="evline"><span class="evlabel">Binary</span>'+chips(t,g,false)+'</div>'}
- if(['multilingual','hexnums','hexalpha','hexwords','hexwordx','hexword5','hexpal','hexrep'].includes(b.id)){const t=x.n.toString(16);extra='<div class="evline"><span class="evlabel">Hex</span>'+chips(t,[[...t].map((_,i)=>i)],false)+'</div>'}
+ if(['binaryblaze','binaryinferno','binaryrainbow','binpal','fibbin'].includes(b.id)){const t=x.n.toString(2),g=[];if(b.id==='binaryblaze'||b.id==='binaryinferno'){const k=b.id==='binaryblaze'?8:12;for(let i=0;i+k<=t.length;i++)if(t.slice(i,i+k)==='1'.repeat(k))g.push(Array.from({length:k},(_,j)=>i+j))}else if(b.id==='fibbin')g.push([...t].flatMap((v,i)=>v==='1'?[i]:[]));else if(b.id==='binpal')for(let i=0;i<Math.ceil(t.length/2);i++)g.push([i,t.length-1-i]);else g.push([...t].map((_,i)=>i));extra='<div class="evline"><span class="evlabel">Binary</span>'+chips(t,g,b.id==='binpal')+'</div>'}
+ if(['multilingual','hexnums','hexalpha','hexwords','hexwordx','hexword5','hexpal','hexrep'].includes(b.id)){const t=x.n.toString(16),g=b.id==='hexpal'?Array.from({length:Math.ceil(t.length/2)},(_,i)=>[i,t.length-1-i]):b.id==='multilingual'?[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])):[[...t].map((_,i)=>i)];extra='<div class="evline"><span class="evlabel">Hex</span>'+chips(t,g,['hexpal','multilingual'].includes(b.id))+'</div>'}
  if(/^palbase\d+$/.test(b.id)||/^basepal\d+$/.test(b.id)||b.id==='baserep'||['ternbalance','tern01','binecho'].includes(b.id)){
  const bases=b.id.startsWith('palbase')?[+b.id.slice(7)]:b.id.startsWith('tern')?[3]:b.id==='binecho'?[2]:Array.from({length:35},(_,i)=>i+2).filter(k=>{const t=x.n.toString(k);return b.id==='baserep'?multiRepdigit(t):multiPalindrome(t)});
- for(const k of bases){const t=x.n.toString(k),g=b.id==='ternbalance'?[...'012'].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])):[[...t].map((_,i)=>i)];extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,g,b.id==='ternbalance')+'</div>'}
+ for(const k of bases){const t=x.n.toString(k),g=['ternbalance','tern01'].includes(b.id)?[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])):b.id==='binecho'?(()=>{let k=1;while(k<t.length&&(t.length%k||t.slice(0,k).repeat(t.length/k)!==t))k++;return Array.from({length:k},(_,i)=>[...t].flatMap((_,j)=>j%k===i?[j]:[]))})():b.id==='baserep'?[[...t].map((_,i)=>i)]:Array.from({length:Math.ceil(t.length/2)},(_,i)=>[i,t.length-1-i]);extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,g,b.id!=='baserep')+'</div>'}
  }
- if(/^base01_\d+$/.test(b.id)){const k=+b.id.slice(7),t=x.n.toString(k);extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,[[...t].map((_,i)=>i)],false)+'</div>'}
+ if(/^base01_\d+$/.test(b.id)){const k=+b.id.slice(7),t=x.n.toString(k);extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])),true)+'</div>'}
  if(colorBadgeIds.includes(b.id)){const h=badgeHexColor(x.n),t=x.s.padStart(6,'0');extra+='<div class="evline"><span class="evlabel">RGB pairs</span>'+chips(t,[[0,1],[2,3],[4,5]],true)+'</div><div class="evline"><span class="evswatch" style="background:#'+h+'"></span><span class="evlabel">#'+h.toUpperCase()+'</span></div>'}
  if(/^basestep\d+$/.test(b.id)){const k=+b.id.slice(8),t=x.n.toString(k);extra+='<div class="evline"><span class="evlabel">Base '+k+'</span>'+chips(t,[[...t].map((_,i)=>i)],false)+'</div>'}
  if(b.id==='digitalfossil'){const t=String(x.n*x.n),g=[];for(let i=0;i+x.L<t.length;i++)if(t.startsWith(x.s,i))g.push(Array.from({length:x.L},(_,j)=>i+j));extra+='<div class="evline"><span class="evlabel">Square</span>'+chips(t,g,false)+'</div>'}

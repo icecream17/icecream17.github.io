@@ -12,3 +12,8 @@ More debatable: sequence→endpoint/neighbor/parity, zero/nine runs→many gener
 
 ## Priority 3 — optional design work
 Annotations, graphs, equations with linked colors, arithmetic witnesses, RGB channel explanations, named CSS color names, written number evidence and more elaborate diagrams. Audit existing details before adding anything. No prime-permutation redesign. Keep existing missing-vowel details and base-palindrome rows. Rarity palette and plain-text details are not bugs; reconsider only as part of a coherent design. Do not force neutral decimal highlighting everywhere.
+
+## Implementation status — 2026-11-30
+- Evidence grouping and transitive closure implemented; multicolor audit preserves single-color predicate substring witnesses. Repetition, framing, mirrored and repeated-block colors refined. Exhaustive decimal evidence check over all rolls and earned badges found zero empty or out-of-range groups. Browser and representation-row visual testing remain outstanding.
+- Approved high/fairly-high rules applied: 31 direct edges, exhaustively validated; perfect-power edges reduced transitively. All million scores recomputed; cutoffs 3560, 12498, 24117, 48717, 89524, 361948; cache version 11. Remaining debatable rules not activated.
+- Structured representation-row renderer, optional annotations and richer design work remain future tasks.

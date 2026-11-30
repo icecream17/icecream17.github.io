@@ -24,10 +24,10 @@ Living backlog for future chats. Game: rngdle-extended.html. Read current source
 
 ## Other ideas
 - Juggling variants (three balls, six or more balls), permutation order/involution/full cycle, binary polyomino holes/blocks/crosses, Kaprekar orbit lengths, digit-set identity with square, self numbers in multiple bases.
-- Readable Bytes upgrade: exactly two ASCII letters forming a recognizable English word; decide curated vocabulary and case policy. Candidate case patterns lowercase/lowercase, uppercase/lowercase, uppercase/uppercase; exclude lowercase/uppercase. Same family as Readable Bytes. Avoid treating every Scrabble-valid obscure word or abbreviation as recognizable. Show decoded text and hex bytes. No implementation yet.
 - Balance: consider excluding exponent zero from fixed-base powers, trivial 0/1 perfect powers, and equal bases from Sum of Powers; these dominate top EP. Evaluate counts and rankings before changing. Distinct bases may create singleton badges; consider implications.
 - Coverage analysis: target low-overlap badges with 300–3000 qualifying rolls; mythics welcome, particularly non-exact properties.
 - Improve evidence: actual juggling arc diagram, figurate geometry, richer byte display. Browser-test rendering.
 
 ## Recently implemented
+- Meaningful Bytes: 72 ordinary words in three casings plus 184 exact-case additions (400 distinct two-letter ASCII combinations); same scoring family as Readable Bytes, 250,000 EP, highlighted hex and decoded ASCII evidence. Exact counts and score cutoffs regenerated.
 Juggler, Pentomino, Kaprekar Fixed Point; two contiguous triples, 360 family, two-digit consecutive numbers, prime sum, star number; amicable, trimorphic, Kaprekar number, distinct-base Leyland, dodecahedral/octahedral/icosahedral, subfactorial, self-describing, harmonic divisor, partition, Zuckerman; 32-bit limit, anti-fallacy, Fibonacci, gamma, gravitational, ln(2), Planck slices.

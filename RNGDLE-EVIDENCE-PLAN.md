@@ -75,7 +75,10 @@ Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Vo
 ### High P3
 - Juggler visualization: show the actual periodic siteswap throws/landings, with an animated juggling visualization if feasible; retain ball count and landing-beat evidence. Prioritize over other optional witness enhancements.
 ### Roll suspense idea (pending; not implemented)
-- For Trash or higher, progressively reveal digits one by one while all remaining unrevealed digits continue scrambling. Treat leading zero positions as disappearing rather than showing zero: six scrambling digits become five, then four, etc. for shorter rolls, conveying the number's length through the reveal. Once the final digit is revealed, wait one second. Then reveal earned badges one by one from worst to best (Trash exception: show all badges together, not individually). Show final EP and roll rarity only at the end. Preserve the non-recording Test a number feature; exact animation timing and reduced-motion/skip behavior remain design decisions.
+For Trash or higher, progressively reveal digits one by one while all remaining unrevealed digits continue scrambling. Treat leading zero positions as disappearing rather than showing zero: six scrambling digits become five, then four, etc. for shorter rolls, conveying the number's length through the reveal. Once the final digit is revealed, wait one second. Then reveal earned badges one by one from worst to best (Trash exception: show all badges together, not individually). Show final EP and roll rarity only at the end. Preserve the non-recording Test a number feature; exact animation timing and reduced-motion/skip behavior remain design decisions.
+
+### More ideas
+
 Only the incremental improvements beyond existing text/graphics are listed; do not recreate current evidence.
 - Sequence graphs: Ascension/Decay rising/falling; Steps/Slopes horizontal segments; Mountain/Valley two slope colors and turning point; Mesa/Canyon entire plateau; Hills/Dunes/Rollercoaster alternating slopes.
 - Inline signed differences: Cascade/Waterfall/Neighbor Chain (existing text), Turtle −1/0/+1, Even Spacing and Absolute Spacing; base staircases ±1. Scramble/Mini Scramble sorted representation with linked colors; Digit Symphony sorted differences alongside existing list; extreme endpoints min/max labels; Gap One/Neighbors difference.

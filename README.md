@@ -29,7 +29,7 @@ Hi!
   * [Tic Tac Toe Grow.html](tic-tac-toe-grow-for-website/game.html)
 * Chesslose
   * https://icecream17.github.io/chesslose/
-* [RNGdle+](rngdle-extended.html)
+* [RNGdle+](https://icecream17.github.io/rngdle-extended/) ([repository](https://github.com/icecream17/rngdle-extended))
 * [404.md](404.md)
 * [LICENSE](LICENSE)
 * [README.md](README.md) (What you're reading right now)

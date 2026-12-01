@@ -89,8 +89,15 @@ const spf=new Uint32Array(N),big=new Uint8Array(N),dis=new Uint8Array(N),sig=new
 for(let i=2;i<N;i++)if(!spf[i])for(let j=i;j<N;j+=i)if(!spf[j])spf[j]=i;
 for(let i=2;i<N;i++){const p=spf[i],m=i/p;big[i]=big[m]+1;dis[i]=dis[m]+(m>1&&spf[m]===p?0:1)}
 const dc=new Uint16Array(N),phi=new Uint32Array(N),hyp=new Uint8Array(N),sq2=new Uint8Array(N);
-for(let i=1;i<N;i++)for(let j=i;j<N;j+=i){sig[j]+=i;dc[j]++}
-for(let i=0;i<N;i++)phi[i]=i;for(let i=2;i<N;i++)if(spf[i]===i)for(let j=i;j<N;j+=i)phi[j]-=phi[j]/i;
+// Factor n = m*p^e, with p its smallest prime and gcd(m,p)=1.
+sig[1]=dc[1]=phi[1]=1;
+for(let n=2;n<N;n++){
+ const p=spf[n];let m=n/p,q=p,e=1;
+ while(m>1&&spf[m]===p){m/=p;q*=p;e++}
+ sig[n]=sig[m]*(q*p-1)/(p-1);
+ dc[n]=dc[m]*(e+1);
+ phi[n]=phi[m]*(q-q/p);
+}
 for(let i=2;i<N;i++){const p=spf[i];hyp[i]=(p%4===1||hyp[i/p])?1:0}
 for(let a=1;a*a<N;a++)for(let b=a;a*a+b*b<N;b++)sq2[a*a+b*b]++;
 const isP=n=>n>1&&spf[n]===n;
